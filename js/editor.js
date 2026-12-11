@@ -1,8 +1,8 @@
 import { CN_WEIGHTS, EN_WEIGHTS, normalizeTypography, typographyDefaults } from './typography.js';
 import { normalizeBlockSpacing } from './block-spacing.js';
 
-const LABELS = { eqlz: ['EQLZ', 'Multidimensional'], supernova: ['Adidas', 'Supernova'], kolon: ['KOLON', 'Move Alpha'], auto: ['Auto China', 'ID.CODE'], helena: ['Helena Rubinstein', 'Countdown Gift Box'], '361': ['361', 'Breathing underwater'] };
-const PROJECT_ORDER = ['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361'];
+const LABELS = { eqlz: ['EQLZ', 'Multidimensional'], supernova: ['Adidas', 'Supernova'], kolon: ['KOLON', 'Move Alpha'], auto: ['Auto China', 'ID.CODE'], helena: ['Helena Rubinstein', 'Countdown Gift Box'], '361': ['361', 'Breathing underwater'], 'ai-runner': ['AI · Running Study', 'AI Motion Experiment'], 'ai-ysl': ['AI · Leather & Light', 'YSL Recreation Study'], 'ai-grassland': ['AI · Grassland', 'Fashion Film'], 'ai-street-lights': ['AI · Street Lights', 'Stage Study'], 'ai-hooks': ['AI · Five-Second Films', 'Vertical Motion Studies'] };
+const PROJECT_ORDER = ['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'ai-runner', 'ai-ysl', 'ai-grassland', 'ai-street-lights', 'ai-hooks'];
 const clone = value => JSON.parse(JSON.stringify(value));
 const stamp = date => new Date(date).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 const esc = text => String(text ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -24,6 +24,7 @@ function editableData(data, defaults = {}) {
       layout: block.layout === 'half' ? 'half' : 'full', ratio: block.ratio || '16 / 9', alt: block.alt || '', caption: block.caption || '',
       ...(normalizeBlockSpacing(block.spacingAfter) !== undefined ? { spacingAfter: normalizeBlockSpacing(block.spacingAfter) } : {}),
       ...(block.textStyle === 'custom' ? { textStyle: 'custom' } : {}),
+      ...(block.type === 'text' && block.textStyle === 'prompt' ? { textStyle: 'prompt' } : {}),
       ...(block.type === 'text' && block.typography ? { typography: normalizeTypography(block.typography) } : {}),
       ...(block.type === 'video' ? { controls: block.controls === true, autoplay: block.autoplay !== false, loop: block.loop !== false } : {})
     }))
@@ -96,6 +97,7 @@ function typographyControls(scope, value, defaults = typographyDefaults(), open 
 function normalizeVideo(value) {
   if (!value.trim()) return '';
   let text = value.trim();
+  if (/^(?:\/portfolio)?\/assets\/[^\\?#]+\.(mp4|webm)$/i.test(text) && !text.split('/portfolio/').some(part => part === '..' || part === '.')) return text;
   const iframe = text.match(/^<iframe\b[^>]*\bsrc\s*=\s*(["'])(.*?)\1[^>]*>[\s\S]*<\/iframe>$/i);
   if (iframe) text = iframe[2].replaceAll('&amp;', '&');
   if (/^BV[A-Za-z0-9]{10}$/.test(text)) text = `https://player.bilibili.com/player.html?bvid=${text}`;
@@ -117,7 +119,7 @@ function normalizeVideo(value) {
   }
   if (url.hostname === 'player.vimeo.com' && /^\/video\/\d+$/.test(url.pathname)) return url.href;
   if (['vimeo.com', 'www.vimeo.com'].includes(url.hostname)) {
-    const parts = url.pathname.split('/').filter(Boolean);
+    const parts = url.pathname.split('/portfolio/').filter(Boolean);
     if (/^\d+$/.test(parts[0])) {
       const player = new URL(`https://player.vimeo.com/video/${parts[0]}`);
       const hash = parts[1] || url.searchParams.get('h');
@@ -126,6 +128,14 @@ function normalizeVideo(value) {
     }
   }
   throw new Error('请填写有效的 Vimeo 或哔哩哔哩影片地址、BV 号或嵌入代码。');
+}
+
+function normalizeVideoBlock(value) {
+  const text = value.trim();
+  if (/^(?:\/assets\/|https:\/\/)/i.test(text) && !/^https:\/\/(?:player\.|www\.|m\.)?bilibili\.com(?:[/:?#]|$)/i.test(text)) return text;
+  const url = normalizeVideo(text);
+  if (!url.startsWith('https://player.bilibili.com/player.html?')) throw new Error('视频区块请使用视频文件或 B 站链接。');
+  return url;
 }
 
 class PortfolioEditor {
@@ -140,7 +150,7 @@ class PortfolioEditor {
   build() {
     this.root.innerHTML = `
       <div class="ed-topbar">
-        <a class="ed-brand" href="/" target="_blank" rel="noopener">sphr<span>作品编辑器</span></a>
+        <a class="ed-brand" href="/portfolio/" target="_blank" rel="noopener">sphr<span>作品编辑器</span></a>
         <div class="ed-save-state" role="status" aria-live="polite" data-save-state>正在连接…</div>
         <div class="ed-top-actions"><button data-action="undo" title="撤销上一步">撤销</button><button data-action="redo" title="重做上一步">重做</button><button data-action="history">历史版本</button><button class="ed-primary" data-action="save">保存项目 <kbd>Ctrl S</kbd></button></div>
       </div>
@@ -217,7 +227,7 @@ class PortfolioEditor {
     }
     this.loading = true; this.updateStatus();
     try {
-      const result = await api(`/api/projects/${slug}`);
+      const result = await api(`/portfolio/api/projects/${slug}`);
       if (!result.revision) throw new Error('本地服务器需要重新启动后才能使用新版编辑器。');
       this.slug = slug; this.revision = result.revision;
       this.data = editableData(result.data, this.defaults[slug]);
@@ -236,7 +246,7 @@ class PortfolioEditor {
       this.root.querySelectorAll('[data-project]').forEach(button => { button.classList.toggle('is-active', button.dataset.project === slug); button.setAttribute('aria-current', button.dataset.project === slug ? 'page' : 'false'); });
       this.root.querySelector('[data-project-heading]').textContent = LABELS[slug][1];
       this.root.querySelector('[data-view-link]').href = `/${slug}`;
-      history.replaceState(null, '', `/admin?project=${slug}`);
+      history.replaceState(null, '', `/portfolio/admin?project=${slug}`);
       this.renderContent(); this.previewReady = false; this.frame.src = `/${slug}?editor-preview=1`;
       if (this.dirty) await this.queueDraft().catch(() => {});
       this.refreshDraftDots();
@@ -250,7 +260,7 @@ class PortfolioEditor {
   }
   renderContent() {
     this.content.innerHTML = `<section class="ed-card"><div class="ed-section-title"><h3>项目介绍</h3><span>01</span></div><div class="ed-field-pair">${field('品牌 / 客户', 'client', this.data.client, { max: 160 })}${field('项目名称', 'title', this.data.title, { max: 240 })}</div>${field('项目背景', 'copy', this.data.copy, { multiline: true, hint: '介绍项目背景、产品与视觉方向。' })}${typographyControls('copy', this.data.typography?.copy)}${field('我的参与', 'secondary', this.data.secondary, { multiline: true, hint: '说明你的制作内容与贡献，也可以用于第二段项目介绍。' })}${typographyControls('secondary', this.data.typography?.secondary)}</section>
-      <section class="ed-card"><div class="ed-section-title"><h3>封面与主影片</h3><span>02</span></div><div class="ed-cover" data-drop-cover><img src="${esc(this.data.image)}" alt="当前项目封面"><label class="ed-upload-button">更换封面<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" data-cover-upload></label></div><p class="ed-help">拖入图片更换封面。支持 JPG、PNG、WebP、AVIF 和 GIF。</p>${field('主影片 · Vimeo / 哔哩哔哩', 'video', this.data.video || '', { hint: '可粘贴影片链接、B 站 BV 号或 iframe 嵌入代码。留空将隐藏主播放器。' })}</section>
+      <section class="ed-card"><div class="ed-section-title"><h3>封面与主影片</h3><span>02</span></div><div class="ed-cover" data-drop-cover><img src="${esc(this.data.image)}" alt="当前项目封面"><label class="ed-upload-button">更换封面<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" data-cover-upload></label></div><p class="ed-help">拖入图片更换封面。支持 JPG、PNG、WebP、AVIF 和 GIF。</p>${field('主影片 · 视频文件 / Vimeo / 哔哩哔哩', 'video', this.data.video || '', { hint: '可上传视频文件，或粘贴影片链接、B 站 BV 号、iframe 嵌入代码。留空隐藏主播放器。' })}<label class="ed-upload-button ed-upload-inline">上传主影片<input type="file" accept="video/mp4,video/webm,video/quicktime,.mov,.m4v" data-main-video-upload></label></section>
       <section class="ed-card ed-blocks-section"><div class="ed-section-title"><h3>内容区块 <small data-block-count>${this.data.blocks.length}</small></h3><span>03</span></div><p class="ed-help">按展示顺序排列。使用上下移动，或拖动区块顶部的排序手柄。</p><div class="ed-block-list" data-block-list></div><div class="ed-add-bar"><button data-add="text">＋ 文字</button><button data-add="image">＋ 图片</button><button data-add="video">＋ 视频</button></div><div class="ed-dropzone" data-drop-files tabindex="0" role="button" aria-label="批量上传图片和视频">将图片或视频拖到这里，或点击批量添加<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,video/*" multiple data-multi-upload hidden></div></section>
       <div class="ed-content-footer"><span>草稿自动保护，保存后写入本地项目。</span><button data-action="reload">恢复到最新保存版</button></div>`;
     this.renderBlocks();
@@ -258,12 +268,17 @@ class PortfolioEditor {
   renderBlocks(focusId = '') {
     const list = this.root.querySelector('[data-block-list]');
     list.innerHTML = this.data.blocks.map((block, index) => {
-      const type = { text: '文字', image: '图片', video: '视频' }[block.type];
+      const isPrompt = block.type === 'text' && block.textStyle === 'prompt';
+      const type = isPrompt ? '提示词' : { text: '文字', image: '图片', video: '视频' }[block.type];
       let body;
-      if (block.type === 'text') {
+      if (isPrompt) {
+        body = `<label class="ed-field"><span class="ed-field-label">提示词卡片标题</span><input data-block-field="caption" maxlength="1000" value="${esc(block.caption || '')}"></label><label class="ed-field"><span class="ed-field-label">提示词内容</span><textarea lang="en" data-block-field="content" rows="8" maxlength="50000">${esc(block.content)}</textarea></label>`;
+      } else if (block.type === 'text') {
         body = `<label class="ed-field"><span class="sr-only">文字内容</span><textarea data-block-field="content" rows="5" maxlength="50000" placeholder="输入作品说明或章节标题…">${esc(block.content)}</textarea></label>${typographyControls('block', block.typography, this.blockTypographyDefaults(block), true)}`;
       } else {
-        body = `<div class="ed-media-preview">${block.content ? block.type === 'image' ? `<img src="${esc(block.content)}" alt="${esc(block.alt || '')}" loading="lazy">` : `<video src="${esc(block.content)}" controls muted playsinline preload="metadata"></video>` : `<span>添加${type}素材</span>`}</div><label class="ed-upload-button ed-upload-inline">${block.content ? '替换素材' : '选择文件'}<input type="file" data-media-upload accept="${block.type === 'image' ? 'image/png,image/jpeg,image/webp,image/avif,image/gif' : 'video/*,image/gif'}"></label><details class="ed-block-settings"><summary>版式与素材说明</summary><div class="ed-field-pair">${select('排列', 'layout', block.layout || 'full', [['full','独占一行'],['half','半行并排']])}${select('画面比例', 'ratio', block.ratio || '16 / 9', [['auto','原始比例'],['16 / 9','16:9'],['4 / 3','4:3'],['1 / 1','1:1'],['3 / 4','3:4'],['9 / 16','9:16']])}</div><label class="ed-field"><span class="ed-field-label">显示宽度 <output>${block.size || 100}%</output></span><input type="range" min="50" max="100" step="1" value="${block.size || 100}" data-block-field="size"></label><label class="ed-field"><span class="ed-field-label">${block.type === 'image' ? '替代文字 · 描述画面' : '视频说明'}</span><input data-block-field="alt" maxlength="500" value="${esc(block.alt || '')}"></label><label class="ed-field"><span class="ed-field-label">画面下方说明（可选）</span><input data-block-field="caption" maxlength="1000" value="${esc(block.caption || '')}"></label>${block.type === 'video' ? `<div class="ed-checkboxes">${[['controls','显示播放控制'],['autoplay','静音自动播放'],['loop','循环播放']].map(([key,label]) => `<label><input type="checkbox" data-block-field="${key}" ${block[key] !== false ? 'checked' : ''}>${label}</label>`).join('')}</div>` : ''}</details>`;
+        const embedded = block.type === 'video' && block.content.startsWith('https://player.bilibili.com/player.html?');
+        const source = block.type === "video" ? `<label class="ed-field"><span class="ed-field-label">视频地址或 B 站 BV 号</span><input data-block-field="content" value="${esc(block.content)}"></label>` : '';
+        body = `<div class="ed-media-preview">${block.content ? block.type === 'image' ? `<img src="${esc(block.content)}" alt="${esc(block.alt || '')}" loading="lazy">` : embedded ? '<span>哔哩哔哩 · 在右侧预览播放</span>' : `<video src="${esc(block.content)}" controls muted playsinline preload="metadata"></video>` : `<span>添加${type}素材</span>`}</div><label class="ed-upload-button ed-upload-inline">${block.content ? '替换素材' : '选择文件'}<input type="file" data-media-upload accept="${block.type === 'image' ? 'image/png,image/jpeg,image/webp,image/avif,image/gif' : 'video/*,image/gif'}"></label>${source}<details class="ed-block-settings"><summary>版式与素材说明</summary><div class="ed-field-pair">${select('排列', 'layout', block.layout || 'full', [['full','独占一行'],['half','半行并排']])}${select('画面比例', 'ratio', block.ratio || '16 / 9', [['auto','原始比例'],['16 / 9','16:9'],['4 / 3','4:3'],['1 / 1','1:1'],['3 / 4','3:4'],['9 / 16','9:16']])}</div><label class="ed-field"><span class="ed-field-label">显示宽度 <output>${block.size || 100}%</output></span><input type="range" min="50" max="100" step="1" value="${block.size || 100}" data-block-field="size"></label><label class="ed-field"><span class="ed-field-label">${block.type === 'image' ? '替代文字 · 描述画面' : '视频说明'}</span><input data-block-field="alt" maxlength="500" value="${esc(block.alt || '')}"></label><label class="ed-field"><span class="ed-field-label">画面下方说明（可选）</span><input data-block-field="caption" maxlength="1000" value="${esc(block.caption || '')}"></label>${block.type === 'video' && !embedded ? `<div class="ed-checkboxes">${[['controls','显示播放控制'],['autoplay','静音自动播放'],['loop','循环播放']].map(([key,label]) => `<label><input type="checkbox" data-block-field="${key}" ${block[key] !== false ? 'checked' : ''}>${label}</label>`).join('')}</div>` : ''}</details>`;
       }
       const spacing = `<label class="ed-field ed-spacing"><span class="ed-field-label">与下一区块的距离 · px</span><input type="number" min="0" max="400" step="1" data-block-field="spacingAfter" value="${block.spacingAfter ?? ''}" placeholder="默认间距"><small>留空恢复默认；并排素材共用行距，分别设置时取较大值。</small></label>`;
       return `<article class="ed-block" data-block-id="${esc(block.id)}"><div class="ed-block-header"><button class="ed-drag-handle" draggable="true" aria-label="拖动排序${type}区块 ${index + 1}" title="拖动排序">⋮⋮</button><strong>${String(index + 1).padStart(2,'0')} <span>${type}</span></strong><div class="ed-block-actions"><button data-block-action="up" aria-label="上移区块 ${index + 1}" ${index === 0 ? 'disabled' : ''}>上移</button><button data-block-action="down" aria-label="下移区块 ${index + 1}" ${index === this.data.blocks.length - 1 ? 'disabled' : ''}>下移</button><button data-block-action="duplicate" aria-label="复制区块 ${index + 1}">复制</button><button data-block-action="remove" aria-label="移除区块 ${index + 1}">移除</button></div></div>${body}${spacing}</article>`;
@@ -329,6 +344,9 @@ class PortfolioEditor {
     if (!this.data.client.trim() || !this.data.title.trim()) throw new Error('请填写品牌与项目名称。');
     this.data.video = normalizeVideo(this.data.video || '');
     if (this.data.blocks.some(block => !block.content.trim())) throw new Error('有空白区块，请填写内容、上传素材或移除后再保存。');
+    for (const block of this.data.blocks) {
+      if (block.type === 'video') block.content = normalizeVideoBlock(block.content);
+    }
   }
   async save() {
     if (this.busy || this.saving || this.loading || !this.writable) return;
@@ -337,7 +355,7 @@ class PortfolioEditor {
     const sent = clone(this.data), snapshot = JSON.stringify(sent), slug = this.slug;
     try {
       await this.queueDraft().catch(() => {});
-      const result = await api(`/api/projects/${slug}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'If-Match': this.revision }, body: JSON.stringify(sent) });
+      const result = await api(`/portfolio/api/projects/${slug}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'If-Match': this.revision }, body: JSON.stringify(sent) });
       this.revision = result.revision;
       const canonical = editableData(result.data, this.defaults[slug]);
       this.baseline = JSON.stringify(canonical);
@@ -382,7 +400,7 @@ class PortfolioEditor {
     if (this.busy || this.saving || this.loading) return;
     const targetSlug = this.slug;
     try {
-      const { data } = await api(`/api/projects/${targetSlug}/history`);
+      const { data } = await api(`/portfolio/api/projects/${targetSlug}/history`);
       if (this.slug !== targetSlug) return;
       const dialog = this.root.querySelector('[data-dialog]');
       dialog.querySelector('[data-dialog-body]').innerHTML = `<p class="ed-eyebrow">VERSION HISTORY</p><h2 id="ed-dialog-title">历史版本</h2><p>每次保存会保留之前的版本，最多 50 份。选择版本后先作为草稿预览，点击保存才会替换当前项目。</p><div class="ed-version-list">${data.length ? data.map(item => `<button data-version="${esc(item.id)}"><strong>${stamp(item.savedAt)}</strong><span>${Math.round(item.bytes / 1024)} KB · 载入为草稿</span></button>`).join('') : '<p class="ed-empty">暂无历史版本。完成一次保存后会自动建立。</p>'}</div><div class="ed-dialog-actions"><button data-close-history>关闭</button></div>`;
@@ -391,7 +409,7 @@ class PortfolioEditor {
         button.onclick = async () => {
           button.disabled = true;
           try {
-            const version = await api(`/api/projects/${targetSlug}/history/${encodeURIComponent(button.dataset.version)}`);
+            const version = await api(`/portfolio/api/projects/${targetSlug}/history/${encodeURIComponent(button.dataset.version)}`);
             if (this.slug !== targetSlug) return;
             dialog.close();
             if (this.dirty && !(await this.confirm('替换当前草稿？', '载入历史版本会替换正在编辑的内容。当前保存文件不会立即改变，请先导出需要保留的草稿。', '载入为草稿'))) return;
@@ -414,7 +432,7 @@ class PortfolioEditor {
       const data = input.project || input;
       if (!data || typeof data !== 'object' || !['client','title','copy','secondary','image'].every(key => typeof data[key] === 'string') || !data.client.trim() || !data.title.trim() || !Array.isArray(data.blocks) || data.blocks.length > 200) throw new Error('项目结构无效，当前内容未改变。');
       const ids = new Set();
-      const safeMedia = value => value === '' || (typeof value === 'string' && (/^\/assets\//.test(value) && !value.includes('..') || /^https:\/\//.test(value) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(value)));
+      const safeMedia = value => value === '' || (typeof value === 'string' && (/^(?:\/portfolio)?\/assets\//.test(value) && !value.includes('..') || /^https:\/\//.test(value) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(value)));
       if (!safeMedia(data.image) || data.blocks.some(block => !block || !['text','image','video'].includes(block.type) || typeof block.content !== 'string' || block.type !== 'text' && !safeMedia(block.content))) throw new Error('素材地址或区块格式无效，当前内容未改变。');
       for (const block of data.blocks) { if (!block.id) block.id = crypto.randomUUID(); if (ids.has(block.id)) throw new Error('文件包含重复区块 ID。'); ids.add(block.id); }
       if (Object.hasOwn(data, 'video')) data.video = normalizeVideo(data.video);
@@ -429,19 +447,20 @@ class PortfolioEditor {
     const extensions = type === 'image' ? /\.(jpe?g|png|webp|avif|gif)$/i : /\.(mp4|webm|mov|m4v|gif)$/i;
     if (!extensions.test(file.name)) throw new Error('不支持此文件类型。');
     this.toast(type === 'video' ? '正在上传视频，必要时自动转码，请稍候…' : '正在上传图片…');
-    const { data } = await api(`/api/uploads/${type}`, { method: 'POST', headers: { 'Content-Type': file.type || (type === 'image' ? 'image/png' : 'video/mp4'), 'X-File-Name': encodeURIComponent(file.name) }, body: file });
+    const { data } = await api(`/portfolio/api/uploads/${type}`, { method: 'POST', headers: { 'Content-Type': file.type || (type === 'image' ? 'image/png' : 'video/mp4'), 'X-File-Name': encodeURIComponent(file.name) }, body: file });
     return data.url;
   }
-  async handleFiles(files, { cover = false, blockId = '' } = {}) {
+  async handleFiles(files, { cover = false, mainVideo = false, blockId = '' } = {}) {
     if (this.busy || this.saving || this.loading || !this.writable) return;
     const selection = [...files]; if (!selection.length) return;
     this.busy = true; this.updateStatus();
     try {
-      for (const file of selection.slice(0, cover || blockId ? 1 : 200 - this.data.blocks.length)) {
+      for (const file of selection.slice(0, cover || mainVideo || blockId ? 1 : 200 - this.data.blocks.length)) {
         const block = blockId ? this.data.blocks.find(b => b.id === blockId) : null;
-        const type = cover ? 'image' : block?.type || (file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/i.test(file.name) ? 'video' : 'image');
+        const type = cover ? 'image' : mainVideo ? 'video' : block?.type || (file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/i.test(file.name) ? 'video' : 'image');
         const url = await this.upload(file, type);
         if (cover) this.data.image = url;
+        else if (mainVideo) this.data.video = url;
         else if (block) block.content = url;
         else this.data.blocks.push({ ...defaultBlock(type), content: url });
         this.changed(); await this.queueDraft().catch(() => {});
@@ -472,6 +491,15 @@ class PortfolioEditor {
       }
     });
     this.root.addEventListener('change', event => {
+      if (event.target.matches('input[data-block-field="content"]') && event.target.value.trim()) {
+        try {
+          const value = normalizeVideoBlock(event.target.value);
+          const id = event.target.closest('[data-block-id]').dataset.blockId;
+          this.data.blocks.find(block => block.id === id).content = value;
+          this.renderBlocks();
+          this.changed(`${id}:content`);
+        } catch (error) { this.toast(error.message, true); }
+      }
       if (event.target.matches('input[data-type-field]')) {
         const panel = event.target.closest('[data-typography-scope]'), scope = panel.dataset.typographyScope;
         const target = this.typographyTarget(panel), defaults = scope === 'block' ? this.blockTypographyDefaults(target) : typographyDefaults();
@@ -479,6 +507,7 @@ class PortfolioEditor {
         event.target.value = style[event.target.dataset.typeField];
       }
       if (event.target.matches('[data-cover-upload]')) this.handleFiles(event.target.files, { cover: true });
+      if (event.target.matches('[data-main-video-upload]')) this.handleFiles(event.target.files, { mainVideo: true });
       if (event.target.matches('[data-media-upload]')) this.handleFiles(event.target.files, { blockId: event.target.closest('[data-block-id]').dataset.blockId });
       if (event.target.matches('[data-multi-upload]')) this.handleFiles(event.target.files);
       if (event.target.matches('[data-import]')) { this.importFile(event.target.files[0]); event.target.value = ''; }
@@ -575,7 +604,7 @@ class PortfolioEditor {
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.dirty) this.queueDraft().catch(() => {}); });
   }
   async init(slug) {
-    try { const { data } = await api('/api/editor'); this.writable = data.writable === true; }
+    try { const { data } = await api('/portfolio/api/editor'); this.writable = data.writable === true; }
     catch { this.writable = false; this.banner('编辑功能需要本地服务器。请运行 start-local.cmd 后打开此页面。'); }
     await this.open(slug in LABELS ? slug : 'eqlz');
   }
@@ -585,7 +614,7 @@ export async function mountEditor(root, options) {
   // The preview must measure its first frame using the editor's actual grid styles.
   if (!stylesheetReady) stylesheetReady = new Promise(resolve => {
     const css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = '/css/editor.css?v=20261027';
+    css.rel = 'stylesheet'; css.href = '/portfolio/css/editor.css?v=20261027';
     css.onload = resolve; css.onerror = resolve;
     document.head.append(css);
   });
