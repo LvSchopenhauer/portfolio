@@ -34,6 +34,8 @@
 | `/info` | `showInfoPage()` | 展示 Verse 立方体外链入口，暂停首页视频；样式与轻量交互由 CSS 实现 |
 | `/admin?project=<slug>` | `showAdminPage()` | 动态导入并挂载作品编辑器 |
 | `/eqlz`、`/supernova`、`/kolon`、`/auto`、`/helena`、`/361` | `showProjectPage(slug)` | 复用一个详情模板，填入项目数据与内容区块 |
+| `/ai` | `showAiPage()` | 独立 AI 合集，不等待项目资料请求；沿用作品卡片与入场交互 |
+| `/ai-ysl`、`/ai-runner` | `showProjectPage(slug)` | 复用 CG 详情模板与编辑器，返回链接指向 `/ai`；站内 MP4/WebM 使用原生播放器，离开页面释放资源 |
 | 其他路径 | `showHomePage()` | 客户端返回首页，没有专门的未找到页面 |
 
 依据：`main.js:83–87,280–282,309–333,495–653`。

@@ -23,7 +23,7 @@ function router(initialPath, load = async () => {}) {
     window, navigationVersion: 0, routeStatus: { hidden: true }, editableProjectData: {}, projectSlugs: new Set(['eqlz','auto']),
     getSlugFromPath: () => currentPath,
     loadEditableProject: slug => { calls.push(['load', slug]); return load(slug); },
-    showHomePage: () => calls.push(['home']), showInfoPage: () => calls.push(['info']), showOriginPage: () => calls.push(['origin']),
+    showHomePage: () => calls.push(['home']), showInfoPage: () => calls.push(['info']), showOriginPage: () => calls.push(['origin']), showAiPage: () => calls.push(['ai']),
     showAdminPage: async () => calls.push(['admin']), showProjectPage: slug => calls.push(['project',slug]),
     showProjectLoadState: failed => calls.push([failed ? 'failed' : 'loading']), scrollToHash: () => {}
   };
@@ -31,7 +31,7 @@ function router(initialPath, load = async () => {}) {
   return { ...context, ...api, calls, navigate: slug => { currentPath = slug; } };
 }
 
-for (const [route, show] of [['','home'], ['info','info'], ['origin','origin']]) {
+for (const [route, show] of [['','home'], ['info','info'], ['origin','origin'], ['ai','ai']]) {
   test(`${show} is ready without starting or awaiting project requests`, async () => {
     const fixture = router(route, () => new Promise(() => {}));
     await fixture.initRoute();

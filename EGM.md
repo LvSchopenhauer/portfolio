@@ -48,7 +48,7 @@ flowchart TD
 | 浏览器模块 | [js/EGM.md](./js/EGM.md) | 路由、项目渲染、交互、编辑器与排版 |
 | 存储与脚本 | [scripts/EGM.md](./scripts/EGM.md) | 数据规范化、冲突/历史、HTTP 压缩/缓存/Range、启动与发布辅助工具、测试边界 |
 | 样式 | [css/styles.css](./css/styles.css)、[css/editor.css](./css/editor.css)、[css/typography.css](./css/typography.css) | 全站布局与动效、后台界面、混排字体 |
-| 内容 | [data/eqlz.json](./data/eqlz.json)、[data/supernova.json](./data/supernova.json)、[data/kolon.json](./data/kolon.json)、[data/auto.json](./data/auto.json)、[data/helena.json](./data/helena.json)、[data/361.json](./data/361.json) | 六个作品路由均有磁盘覆盖数据；JS 默认内容仍作为回退，首页卡片仍独立维护 |
+| 内容 | [data/eqlz.json](./data/eqlz.json)、[data/supernova.json](./data/supernova.json)、[data/kolon.json](./data/kolon.json)、[data/auto.json](./data/auto.json)、[data/helena.json](./data/helena.json)、[data/361.json](./data/361.json)、[data/ai-runner.json](./data/ai-runner.json)、[data/ai-ysl.json](./data/ai-ysl.json) | 八个作品路由均有磁盘覆盖数据；JS 默认内容仍作为回退，首页与 AI 合集的卡片仍独立维护 |
 | 媒体 | `assets/covers`、`assets/uploads`、`assets/origin`、`assets/fonts` | 可公开素材；源文件、旧文件与实际引用文件并未完全分离 |
 | 部署策略 | [_headers](./_headers)、[.assetsignore](./.assetsignore)、[.gitignore](./.gitignore) | 托管缓存声明、资产排除与版本控制排除；三者不是同一种过滤器 |
 | 操作说明 | [README.md](./README.md)、[EDITOR.md](./EDITOR.md)、[LOCAL_SERVER.md](./LOCAL_SERVER.md)、[GITHUB_PUSH.md](./GITHUB_PUSH.md)、[FFMPEG.md](./FFMPEG.md) | 原有说明保留；其部署目标与旧模板描述不能代替当前配置验证 |
@@ -60,6 +60,7 @@ flowchart TD
 ### 页面结构与组织
 
 - **首页 `/`**：固定首屏视频、个人介绍、六张作品卡片、能力声明及社交页脚。卡片标题与链接来自 HTML，封面由 `.cover-1` 至 `.cover-6` 的 CSS 背景指定。
+- **AI 合集 `/ai`**（2026-12-06）：独立的 AI 作品列表，首批为 `/ai-ysl` 和 `/ai-runner`，复用原 CG 详情模板、排版与本地编辑器；个人复刻练习标明参考来源。两部主片使用已有本地 MP4，保留原字节，以原生控件手动播放。新增项目仍需同步前端、服务端、存储、编辑器和可选 Pages 构建的固定列表；合集卡片由 HTML/CSS 独立维护，编辑详情封面不会自动改写合集卡片。
 - **作品页**：共用一个模板，顺序为封面 → 品牌/项目标题 → 背景与个人参与两段文字 → Vimeo 主片 → text/image/video 区块 → 返回首页。
 - **Origin**：静态文字与肖像。**Info**：简约的 Verse 外链入口，使用纯 CSS 立方体，悬停与键盘聚焦时轻微转动，支持减少动态效果偏好。
 - **后台**：侧边作品列表、内容表单、媒体区块、版本与导入导出、桌面/手机真实页面预览。只在进入 `/admin` 时导入模块与后台专用 CSS。
@@ -71,7 +72,7 @@ flowchart TD
 | 方法与路径 | 返回/副作用 |
 | --- | --- |
 | `GET /api/editor` | `{writable:true, historyLimit:50}`；表示服务支持编辑，不是完整健康检查 |
-| `GET /api/projects` | 读取六个白名单项目，只返回成功读取且非空的对象；读取失败被省略 |
+| `GET /api/projects` | 读取八个白名单项目，只返回成功读取且非空的对象；读取失败被省略 |
 | `GET /api/projects/:slug` | 当前项目与 ETag；缺文件为 `{}`，损坏文件报错 |
 | `POST /api/projects/:slug` | JSON + `If-Match`；规范化、备份、保存并返回新 ETag |
 | `GET /api/projects/:slug/history` | 可用历史版本元信息 |

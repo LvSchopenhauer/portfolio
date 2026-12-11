@@ -22,6 +22,7 @@
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation" data-site-nav>
         <a href="/#moving">Work</a>
+        <a href="/ai">AI</a>
         <a href="/info">Info</a>
         <a href="/origin">Origin</a>
       </nav>
@@ -125,6 +126,41 @@
 
     </main>
 
+    <main class="ai-page" data-ai-page hidden>
+      <section class="work-grid" aria-label="AI 作品">
+        <article class="project-card reveal" data-project="ai-ysl" data-reveal="repeat-from-top">
+          <a href="/ai-ysl" aria-label="Leather &amp; Light，YSL AI 复刻练习">
+            <span class="thumb cover-ai-ysl"></span>
+            <span class="caption"><strong>Leather &amp; Light</strong></span>
+          </a>
+        </article>
+        <article class="project-card reveal" data-project="ai-runner" data-reveal="repeat-from-top">
+          <a href="/ai-runner" aria-label="Running Study，AI 运动影像实验">
+            <span class="thumb cover-ai-runner"></span>
+            <span class="caption"><strong>Running Study</strong></span>
+          </a>
+        </article>
+        <article class="project-card reveal" data-project="ai-grassland" data-reveal="repeat-from-top">
+          <a href="/ai-grassland">
+            <span class="thumb cover-ai-grassland"></span>
+            <span class="caption"><strong>Grassland</strong></span>
+          </a>
+        </article>
+        <article class="project-card reveal" data-project="ai-street-lights" data-reveal="repeat-from-top">
+          <a href="/ai-street-lights">
+            <span class="thumb cover-ai-street-lights"></span>
+            <span class="caption"><strong>Street Lights</strong></span>
+          </a>
+        </article>
+        <article class="project-card reveal" data-project="ai-hooks" data-reveal="repeat-from-top">
+          <a href="/ai-hooks">
+            <span class="thumb cover-ai-hooks"></span>
+            <span class="caption"><strong>Five-Second Films</strong></span>
+          </a>
+        </article>
+      </section>
+    </main>
+
     <main class="origin-page" data-origin-page hidden>
       <section class="origin-hero" aria-label="sphr origin">
         <p class="origin-index">Why Sphr</p>
@@ -187,6 +223,9 @@
             system: composition, material, motion rhythm and interface behavior
             are tested before the final experience is assembled.
           </p>
+          <p class="project-reference" data-ysl-reference hidden>
+            原片参考 <a href="https://www.instagram.com/reel/DTveTHZCoY8/" target="_blank" rel="noopener noreferrer">@mang.prod.3d ↗</a>
+          </p>
         </div>
         <div class="project-player" data-project-player>
           <div class="project-video-switch" data-project-video-switch hidden role="group" aria-label="播放线路">
@@ -206,7 +245,7 @@
             allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"></iframe>
           <video data-project-native hidden controls playsinline preload="none" aria-label="项目主片备用播放"></video>
         </div>
-          <p class="project-playback-error" data-project-playback-error hidden role="status">备用视频暂时未能加载，请稍后重试。</p>
+          <p class="project-playback-error" data-project-playback-error hidden role="status">视频暂时未能加载，请稍后重试。</p>
         </div>
       </section>
 

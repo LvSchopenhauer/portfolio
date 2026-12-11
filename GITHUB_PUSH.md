@@ -4,7 +4,15 @@
 
 The custom-domain GitHub Pages cutover failed for the user's Wi-Fi connection and was rolled back. Formal DNS is restored to proxied `portfolio-t0w.pages.dev` for both apex and www. The independent GitHub snapshot is served from `gh-pages` at `https://lvschopenhauer.github.io/portfolio/network-test/`, with no GitHub custom-domain binding. The canonical-root workflow is disabled and manual-only; do not enable it or attach the formal domain until a new migration is explicitly authorized and tested on the affected network. Main pushes still update the original Cloudflare Pages project. The prepared migration instructions below describe the paused workflow, not the active hosting path.
 
-Use this command to commit all current local changes and push the current branch to GitHub:
+## Formal releases
+
+The production site at `sphr.top` deploys from `main` through Cloudflare Pages. Before each release, verify the live deployment against the remote production commit and preserve that commit with an annotated `backup/prod-YYYY.MM.DD-N` tag. Keep a Git archive and its SHA-256 checksum under `outputs/releases/` for local recovery. Push and verify the backup tag before updating `main`.
+
+Review the release diff and stage the site changes and referenced assets explicitly. Build with `node scripts/build-site.cjs` and run `node --test scripts/*.test.cjs scripts/*.test.mjs`. After pushing a tested release, verify the version and changed pages on `sphr.top`, then tag the successful deployment as `vYYYY.MM.DD` (add a sequence suffix if needed).
+
+For a rollback, use the previous successful Cloudflare Pages production deployment or revert the release commit on `main` and deploy again. Keep the backup tag and record the restored commit. The independent GitHub Pages snapshot has its own deployment history.
+
+For a reviewed working tree whose contents are all intended for release, the existing helper can build, stage, commit and push:
 
 ```cmd
 .\push-github.cmd "Update portfolio"
@@ -15,8 +23,6 @@ The helper script:
 - stages the current working tree with `git add -A`
 - creates one commit using the message you pass in
 - pushes the current branch to `origin`
-
-For Codex runs, use this as the default fast path when the user asks to push the current version to GitHub.
 
 ## Prepared GitHub Pages checks (paused)
 

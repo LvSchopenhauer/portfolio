@@ -17,6 +17,7 @@ const homePlay = document.querySelector('[data-hero-play]');
 let homePosterReady;
 const originPage = document.querySelector("[data-origin-page]");
 const infoPage = document.querySelector("[data-info-page]");
+const aiPage = document.querySelector("[data-ai-page]");
 const adminPage = document.querySelector("[data-admin-page]");
 const projectPage = document.querySelector("[data-project-page]");
 const projectHero = document.querySelector(".project-hero");
@@ -28,6 +29,7 @@ const projectService = document.querySelector("[data-project-service]");
 const projectClient = document.querySelector("[data-project-client]");
 const projectCopy = document.querySelector("[data-project-copy]");
 const projectSecondary = document.querySelector("[data-project-secondary]");
+const yslReference = document.querySelector('[data-ysl-reference]');
 const projectVideo = document.querySelector("[data-project-video]");
 const projectPlayer = document.querySelector('[data-project-player]');
 const projectNative = document.querySelector('[data-project-native]');
@@ -81,6 +83,17 @@ const projects = {
     copy: "这是为赫莲娜限量倒数礼盒制作的节日宣传影片。画面以白色层叠形态、金色流体与黑金礼盒构成视觉基调，通过蜡烛、护肤产品和礼盒展开的镜头，呈现节日礼赠的仪式感。",
     secondary: "我负责片中的金属流体与蜡烛火焰 Pyro 模拟，并依据既定分镜完成礼盒展开动画、Hero 镜头的布置和渲染。主要制作工具为 Houdini、Redshift 与 After Effects。"
   },
+  'ai-runner': {
+    client: 'Running Study', title: 'AI Motion Experiment', visual: 'project-visual-ai',
+    image: '/assets/projects/ai-runner/cover.webp', video: '', copy: '', secondary: ''
+  },
+  'ai-ysl': {
+    client: 'Leather & Light', title: 'YSL · AI Recreation Study', visual: 'project-visual-ai',
+    image: '/assets/projects/ai-ysl/cover.webp', video: '', copy: '', secondary: ''
+  },
+  'ai-grassland': { visual: 'project-visual-ai' },
+  'ai-street-lights': { visual: 'project-visual-ai' },
+  'ai-hooks': { visual: 'project-visual-ai' },
   361: {
     title: "Breathing underwater",
     client: "361",
@@ -93,10 +106,10 @@ const projects = {
 };
 
 const projectSlugs = new Set(Object.keys(projects));
-const appRoutes = new Set(["", "origin", "info", "admin", ...projectSlugs]);
-const editableProjectSlugs = ["eqlz", "supernova", "kolon", "auto", "helena", "361"];
+const appRoutes = new Set(["", "origin", "info", "ai", "admin", ...projectSlugs]);
+const editableProjectSlugs = ["eqlz", "supernova", "kolon", "auto", "helena", "361", "ai-runner", "ai-ysl", "ai-grassland", "ai-street-lights", "ai-hooks"];
 // Independent media host: the backup must not depend on Vimeo or Cloudflare.
-for (const slug of editableProjectSlugs) projects[slug].videoFallback = `https://lvschopenhauer.github.io/portfolio/network-test/assets/films/${slug}.mp4`;
+for (const slug of editableProjectSlugs.filter(slug => !slug.startsWith('ai-'))) projects[slug].videoFallback = `https://lvschopenhauer.github.io/portfolio/network-test/assets/films/${slug}.mp4`;
 const editableProjectData = {};
 const projectRequests = new Map();
 const localEditorHost = ['127.0.0.1', 'localhost'].includes(location.hostname);
@@ -262,9 +275,10 @@ function renderProjectBlocks(blocks = []) {
 
   visibleBlocks.forEach((block, index) => {
     const item = document.createElement("article");
+    const isPrompt = block.type === 'text' && block.textStyle === 'prompt';
     item.className = `project-custom-block ${block.type}`;
     if (block.type === "text") {
-      item.classList.add(getTextFontSize(block) >= 24 ? "is-heading" : "is-body");
+      item.classList.add(isPrompt ? 'is-prompt' : getTextFontSize(block) >= 24 ? 'is-heading' : 'is-body');
     }
     if ((block.type === "image" || block.type === "video") && getMediaLayout(block) === "full") item.classList.add("wide-image");
     if (shouldCenterHalfImage(block, index, visibleBlocks)) item.classList.add("centered-image");
@@ -281,7 +295,22 @@ function renderProjectBlocks(blocks = []) {
       item.style.fontWeight = String(getTextFontWeight(block));
     }
 
-    if (block.type === "text") {
+    if (isPrompt) {
+      const header = document.createElement('header');
+      header.className = 'project-prompt-header';
+      const heading = document.createElement('h3');
+      heading.textContent = 'Prompt excerpt';
+      if (block.caption) {
+        const context = document.createElement('span');
+        context.textContent = ` ${block.caption}`;
+        heading.append(context);
+      }
+      header.append(heading);
+      const prompt = document.createElement('pre');
+      prompt.textContent = block.content;
+      item.lang = 'en';
+      item.append(header, prompt);
+    } else if (block.type === "text") {
       const paragraph = document.createElement("p");
       item.append(paragraph);
       projectBlocks.append(item);
@@ -294,22 +323,44 @@ function renderProjectBlocks(blocks = []) {
       image.decoding = "async";
       image.src = block.content;
       image.alt = block.alt || "";
-      item.append(image);
+      if (block.id === 'ai-runner-workflow' || block.id === 'ai-ysl-workflow') {
+        const fullSize = document.createElement('a');
+        fullSize.href = image.src;
+        fullSize.target = '_blank';
+        fullSize.rel = 'noopener noreferrer';
+        fullSize.className = 'project-workflow-image';
+        fullSize.setAttribute('aria-label', `${image.alt}，在新窗口查看原图`);
+        fullSize.append(image);
+        item.append(fullSize);
+      } else {
+        item.append(image);
+      }
     }
 
     if (block.type === "video") {
-      const video = document.createElement("video");
-      video.src = block.content;
-      video.muted = true;
-      video.loop = block.loop !== false;
-      video.autoplay = block.autoplay !== false;
-      video.playsInline = true;
-      video.controls = block.controls === true;
-      video.preload = "metadata";
-      item.append(video);
+      if (block.ratio === '9 / 16' || block.ratio === '3 / 4') item.classList.add('portrait-video');
+      if (block.content.startsWith('https://player.bilibili.com/player.html?')) {
+        const player = document.createElement('iframe');
+        player.src = block.content;
+        player.title = block.alt || '哔哩哔哩视频';
+        player.loading = 'lazy';
+        player.allowFullscreen = true;
+        item.append(player);
+      } else {
+        const video = document.createElement("video");
+        video.src = block.content;
+        video.muted = true;
+        video.loop = block.loop !== false;
+        video.autoplay = block.autoplay !== false;
+        video.playsInline = true;
+        video.controls = block.controls === true;
+        video.preload = "metadata";
+        if (block.alt) video.setAttribute('aria-label', block.alt);
+        item.append(video);
+      }
     }
 
-    if (block.caption) {
+    if (block.caption && !isPrompt) {
       const caption = document.createElement('p');
       caption.className = 'project-media-caption';
       caption.textContent = block.caption;
@@ -552,6 +603,11 @@ function updateHeader() {
   showRepeatRevealsInsideViewport();
   resetRepeatRevealsAtTop();
 
+  if (document.body.classList.contains('ai-active')) {
+    header.classList.add('on-paper');
+    return;
+  }
+
   if (document.body.classList.contains("origin-active")) {
     header.classList.add("on-paper");
     return;
@@ -607,13 +663,16 @@ function selectProjectPlayback(mode, play = false) {
   const project = activeProjectPlayback;
   if (!project) return;
   const backup = mode === 'backup' && Boolean(project.videoFallback);
-  projectVideo.hidden = backup;
-  projectNative.hidden = !backup;
+  const directVideo = mode === 'native' && /^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '');
+  const native = backup || directVideo;
+  projectVideo.hidden = native;
+  projectNative.hidden = !native;
   projectPlaybackError.hidden = true;
   projectVideoSwitch.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.videoMode === (backup ? 'backup' : 'vimeo'))));
-  if (backup) {
+  if (native) {
     projectVideo.src = 'about:blank';
-    if (projectNative.getAttribute('src') !== project.videoFallback) projectNative.src = project.videoFallback;
+    const source = directVideo ? project.video : project.videoFallback;
+    if (projectNative.getAttribute('src') !== source) projectNative.src = source;
     if (play) projectNative.play().catch(() => {});
   } else {
     projectNative.pause();
@@ -642,16 +701,20 @@ function showProjectPage(slug) {
   if (originPage) originPage.hidden = true;
   if (infoPage) infoPage.hidden = true;
   if (adminPage) adminPage.hidden = true;
+  if (aiPage) aiPage.hidden = true;
   projectPage.hidden = false;
   document.body.classList.add("project-active");
   document.body.classList.remove("origin-active");
   document.body.classList.remove("info-active");
   document.body.classList.remove("admin-active");
+  document.body.classList.remove('ai-active');
   if (projectClient) projectClient.textContent = project.title;
   renderTypography(projectTitle, project.client, project.typography?.client);
   renderTypography(projectService, project.title, project.typography?.title);
   renderTypography(projectCopy, project.copy, project.typography?.copy);
   renderTypography(projectSecondary, project.secondary, project.typography?.secondary);
+  yslReference.hidden = slug !== 'ai-ysl';
+  projectPage.classList.toggle('project-ai-study', slug.startsWith('ai-'));
   if (projectImage) {
     // Clear the previous project's bitmap while the next cover is loading.
     projectImage.hidden = true;
@@ -671,9 +734,13 @@ function showProjectPage(slug) {
     projectPlayer.hidden = !project.video && !project.videoFallback;
     projectVideoSwitch.hidden = !project.videoFallback || !project.video;
     projectNative.poster = project.image || '';
+    projectNative.setAttribute('aria-label', `${project.client} - ${project.title} 主片`);
     projectVideo.title = `${project.client} - ${project.title} 主片`;
-    if (playbackChanged) selectProjectPlayback(project.video ? 'vimeo' : 'backup');
+    if (playbackChanged) selectProjectPlayback(/^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '') ? 'native' : project.video ? 'vimeo' : 'backup');
   }
+  const returnLink = projectPage.querySelector('.project-return a');
+  returnLink.href = slug.startsWith('ai-') ? '/ai' : '/';
+  returnLink.textContent = slug.startsWith('ai-') ? '回到 AI 作品' : '回到主页';
   renderProjectBlocks(project.blocks);
   projectVisual.className = `project-visual ${project.visual}`;
   projectVisual.removeAttribute("style");
@@ -687,6 +754,8 @@ function showProjectPage(slug) {
 }
 
 function showOriginPage() {
+  if (aiPage) aiPage.hidden = true;
+  document.body.classList.remove('ai-active');
   setMenuOpen(false);
   homePage.hidden = true;
   if (homeFooter) homeFooter.hidden = true;
@@ -710,6 +779,8 @@ function showOriginPage() {
 }
 
 function showInfoPage() {
+  if (aiPage) aiPage.hidden = true;
+  document.body.classList.remove('ai-active');
   setMenuOpen(false);
   document.querySelector('.hero video')?.pause();
   homePage.hidden = true;
@@ -735,19 +806,21 @@ function showInfoPage() {
 
 async function showAdminPage() {
   setMenuOpen(false);
-  [homePage, homeFooter, originPage, infoPage, projectPage].forEach(node => { if (node) node.hidden = true; });
+  [homePage, homeFooter, originPage, infoPage, aiPage, projectPage].forEach(node => { if (node) node.hidden = true; });
   adminPage.hidden = false;
-  document.body.classList.remove('project-active', 'origin-active', 'info-active');
+  document.body.classList.remove('project-active', 'origin-active', 'info-active', 'ai-active');
   document.body.classList.add('admin-active');
   resetProjectPlayback();
   document.querySelector('.hero video')?.pause();
   document.title = '作品编辑器 · sphr';
-  const editor = await import('/js/editor.js?v=20261030-bilibili');
+  const editor = await import('/js/editor.js?v=20261211-bilibili');
   await editor.mountEditor(adminPage, { projects, initialSlug: new URLSearchParams(location.search).get('project') || getLastViewedProjectSlug() });
   updateHeader();
 }
 
 function showHomePage() {
+  if (aiPage) aiPage.hidden = true;
+  document.body.classList.remove('ai-active');
   setMenuOpen(false);
   homePage.hidden = false;
   if (homeFooter) homeFooter.hidden = false;
@@ -769,10 +842,24 @@ function showHomePage() {
   startHomeVideo();
 }
 
-function showProjectLoadState(failed = false) {
+function showAiPage() {
   setMenuOpen(false);
   [homePage, homeFooter, originPage, infoPage, adminPage, projectPage].forEach(node => { if (node) node.hidden = true; });
-  document.body.classList.remove('origin-active', 'info-active', 'admin-active');
+  aiPage.hidden = false;
+  document.body.classList.remove('project-active', 'origin-active', 'info-active', 'admin-active');
+  document.body.classList.add('ai-active');
+  resetProjectPlayback();
+  document.querySelector('.hero video')?.pause();
+  renderProjectBlocks();
+  document.title = 'AI · sphr';
+  window.scrollTo(0, 0);
+  updateHeader();
+}
+
+function showProjectLoadState(failed = false) {
+  setMenuOpen(false);
+  [homePage, homeFooter, originPage, infoPage, aiPage, adminPage, projectPage].forEach(node => { if (node) node.hidden = true; });
+  document.body.classList.remove('origin-active', 'info-active', 'admin-active', 'ai-active');
   document.body.classList.add('project-active');
   document.querySelector('.hero video')?.pause();
   resetProjectPlayback();
@@ -787,6 +874,11 @@ async function routeFromLocation() {
   const version = ++navigationVersion;
   const slug = getSlugFromPath();
   routeStatus.hidden = true;
+
+  if (slug === 'ai') {
+    showAiPage();
+    return true;
+  }
 
   if (slug === "origin") {
     showOriginPage();

@@ -8,7 +8,7 @@ const output = path.resolve(root, option('--output', '.pages-build'));
 const mediaSource = path.resolve(root, option('--media-source', '.pages-media/network-test/assets/films'));
 const inside = file => file.startsWith(root + path.sep);
 if (!inside(output) || output === root || !inside(mediaSource)) throw new Error('Build paths must stay inside the checkout');
-const routes = ['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'info', 'origin', 'admin'];
+const routes = ['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'ai', 'ai-runner', 'ai-ysl', 'ai-grassland', 'ai-street-lights', 'ai-hooks', 'info', 'origin', 'admin'];
 const sources = ['index.html', 'assets/network-check.html', 'assets/startup-comparison.html',
   ...['css', 'js', 'data'].flatMap(dir => fs.readdirSync(path.join(root, dir)).filter(name => /\.(css|js|json)$/.test(name)).map(name => `${dir}/${name}`))];
 const assets = new Set();

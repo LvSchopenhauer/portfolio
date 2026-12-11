@@ -34,7 +34,7 @@
 
 依据：`project-store.cjs:5–146`。
 
-项目固定为 `eqlz/supernova/kolon/auto/helena/361`。可写字段为 `client/title/copy/secondary/image/video/typography/blocks`。每个区块有唯一 ID，类型为 text、image 或 video；媒体带布局、尺寸、比例、alt/caption，视频附 controls/autoplay/loop，文字可附独立 typography。所有区块可选 `spacingAfter`：缺省/null/空字符串不输出字段，有限数字或数字字符串取整并限制为 0–400；其他值拒绝为 422。0 与缺省不同。
+项目固定为 `eqlz/supernova/kolon/auto/helena/361/ai-runner/ai-ysl`。AI 合集位于 `/ai`，详情复用原项目渲染与编辑器。主影片允许现有 `/assets/` 视频路径，前端与编辑器支持 MP4/WebM 本地播放、上传与保存，使用原生播放器且不自动播放。可写字段为 `client/title/copy/secondary/image/video/typography/blocks`。每个区块有唯一 ID，类型为 text、image 或 video；媒体带布局、尺寸、比例、alt/caption，视频附 controls/autoplay/loop，文字可附独立 typography。所有区块可选 `spacingAfter`：缺省/null/空字符串不输出字段，有限数字或数字字符串取整并限制为 0–400；其他值拒绝为 422。0 与缺省不同。
 
 ### GitHub Pages 正式发布（2026-10-31）
 

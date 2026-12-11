@@ -2,7 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
 
-const SLUGS = new Set(['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361']);
+const SLUGS = new Set(['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'ai-runner', 'ai-ysl', 'ai-grassland', 'ai-street-lights', 'ai-hooks']);
 const RATIOS = new Set(['auto', '16 / 9', '4 / 3', '1 / 1', '3 / 4', '9 / 16']);
 
 class StoreError extends Error {
@@ -70,9 +70,10 @@ function normalizeProject(input) {
       const hasSpacing = block.spacingAfter !== undefined && block.spacingAfter !== null && block.spacingAfter !== '';
       if (hasSpacing && (!['number', 'string'].includes(typeof block.spacingAfter) || !Number.isFinite(Number(block.spacingAfter)))) throw new StoreError(422, '区块间距必须是数字。');
       const clamp = (value, fallback, min, max) => Math.min(max, Math.max(min, Number.isFinite(Number(value)) ? Number(value) : fallback));
+      const isBilibili = block.type === 'video' && block.content.trim().startsWith('https://player.bilibili.com/');
       return {
         id, type: block.type,
-        content: block.type === 'text' ? block.content.slice(0, 50000) : mediaUrl(block.content),
+        content: block.type === 'text' ? block.content.slice(0, 50000) : mediaUrl(block.content, { embed: isBilibili }),
         size: clamp(block.size, 100, 50, 100), fontSize: clamp(block.fontSize, 24, 14, 72),
         fontWeight: clamp(block.fontWeight, 400, 300, 700),
         layout: block.layout === 'half' ? 'half' : 'full',
@@ -80,6 +81,7 @@ function normalizeProject(input) {
         alt: String(block.alt || '').slice(0, 500), caption: String(block.caption || '').slice(0, 1000),
         ...(hasSpacing ? { spacingAfter: Math.round(clamp(block.spacingAfter, 0, 0, 400)) } : {}),
         ...(block.textStyle === 'custom' ? { textStyle: 'custom' } : {}),
+        ...(block.type === 'text' && block.textStyle === 'prompt' ? { textStyle: 'prompt' } : {}),
         ...(block.type === 'text' && block.typography !== undefined ? { typography: normalizeTypography(block.typography) } : {}),
         ...(block.type === 'video' ? { controls: block.controls !== false, autoplay: block.autoplay !== false, loop: block.loop !== false } : {})
       };

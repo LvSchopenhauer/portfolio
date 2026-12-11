@@ -71,3 +71,16 @@ test('history retention is bounded and media metadata survives a roundtrip', asy
   assert.equal(current.data.blocks[0].loop, false);
   assert.equal(current.data.video, '');
 });
+
+test('prompt cards retain their title, format and line breaks when edited and saved', async t => {
+  const { store } = await workspace(t);
+  const project = fixture();
+  const prompt = { ...project.blocks[0], textStyle: 'prompt', caption: 'S1 · Seedance 2.5', content: 'Follow the camera reference.\n\nKeep the shot continuous.' };
+  project.blocks = [prompt];
+  const { revision } = await store.read('ai-ysl');
+  await store.save('ai-ysl', project, revision);
+  const [saved] = (await store.read('ai-ysl')).data.blocks;
+  assert.equal(saved.textStyle, prompt.textStyle);
+  assert.equal(saved.caption, prompt.caption);
+  assert.equal(saved.content, prompt.content);
+});

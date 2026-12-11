@@ -1,0 +1,98 @@
+{
+  "client": "Street Lights",
+  "title": "Stage Study",
+  "copy": "一支个人 AI 音乐影像练习。黄色出租车沿着夜路穿行，琥珀色路灯依次划过车身。镜头拉远，才看见整条高架路和沿街楼房都在一座环形舞台上。",
+  "secondary": "我先用三维预演安排车辆、机位和灯光节拍，再用布景、车辆和人物参考确定深蓝天幕与琥珀路灯的色彩关系。画面借用了老式舞台布景和夜景电影的质感。",
+  "image": "/assets/projects/ai-street-lights/cover.webp",
+  "video": "https://player.bilibili.com/player.html?bvid=BV17bCxzhELQ&p=1&autoplay=0&danmaku=0",
+  "blocks": [
+    {
+      "id": "ai-street-lights-refs-heading",
+      "type": "text",
+      "content": "Stage & References",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 40,
+      "fontWeight": 300,
+      "spacingAfter": 24
+    },
+    {
+      "id": "ai-street-lights-stage",
+      "type": "image",
+      "content": "/assets/projects/ai-street-lights/loc-stage-ring.webp",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 24,
+      "alt": "深蓝天幕、木板楼房和琥珀路灯构成的环形剧场街景",
+      "caption": "环形舞台 · 布景与灯光参考"
+    },
+    {
+      "id": "ai-street-lights-cab",
+      "type": "image",
+      "content": "/assets/projects/ai-street-lights/prop-cab.webp",
+      "layout": "half",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 64,
+      "alt": "黄色出租车的多角度道具设定",
+      "caption": "出租车"
+    },
+    {
+      "id": "ai-street-lights-rider",
+      "type": "image",
+      "content": "/assets/projects/ai-street-lights/char-rider.webp",
+      "layout": "half",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 64,
+      "alt": "穿驼色大衣的后排乘客外观设定图",
+      "caption": "后排乘客"
+    },
+    {
+      "id": "ai-street-lights-previs-heading",
+      "type": "text",
+      "content": "Motion & Lighting",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 40,
+      "fontWeight": 300,
+      "spacingAfter": 20
+    },
+    {
+      "id": "ai-street-lights-previs-copy",
+      "type": "text",
+      "content": "灰模里的亮椭圆对应路灯的光斑。一盏灯对应一拍，车辆经过后灯光依次熄灭。末段用升高并拉远的镜头露出环路全貌。",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 34
+    },
+    {
+      "id": "ai-street-lights-blockout",
+      "type": "video",
+      "content": "/assets/projects/ai-street-lights/blockout.mp4",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 86,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 22,
+      "controls": true,
+      "autoplay": false,
+      "loop": false,
+      "caption": "三维预演 · 机位、车辆轨迹与路灯节拍",
+      "alt": "Street Lights 三维预演"
+    }
+  ]
+}

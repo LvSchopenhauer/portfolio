@@ -1,0 +1,121 @@
+{
+  "client": "Five-Second Films",
+  "title": "Vertical Motion Studies",
+  "copy": "三支五秒左右的竖屏影像。每支片用一个动作带出画面的转折：牵绳下藏着一只会动的包，或者沿滑梯突然闯入另一个空间。",
+  "secondary": "",
+  "image": "/assets/projects/ai-hooks/cover.webp",
+  "video": "",
+  "blocks": [
+    {
+      "id": "ai-hooks-bag-heading",
+      "type": "text",
+      "content": "Walking the Bag",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 36,
+      "fontWeight": 300,
+      "spacingAfter": 14
+    },
+    {
+      "id": "ai-hooks-bag-text",
+      "type": "text",
+      "content": "镜头顺着牵绳落到地面，发现一只手袋正像小狗一样凑近纸杯。",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 22
+    },
+    {
+      "id": "ai-hooks-bag-film",
+      "type": "video",
+      "content": "https://player.bilibili.com/player.html?bvid=BV17bCxzhEHU&p=1&autoplay=0&danmaku=0",
+      "layout": "full",
+      "ratio": "9 / 16",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 80,
+      "controls": true,
+      "autoplay": false,
+      "loop": false,
+      "alt": "遛包竖屏短片"
+    },
+    {
+      "id": "ai-hooks-blue-heading",
+      "type": "text",
+      "content": "Blue Slide",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 36,
+      "fontWeight": 300,
+      "spacingAfter": 14
+    },
+    {
+      "id": "ai-hooks-blue-text",
+      "type": "text",
+      "content": "从第一人称沿蓝色滑道进入冷灰展厅，转弯时带出白色展台和站在上面的人。",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 22
+    },
+    {
+      "id": "ai-hooks-blue-film",
+      "type": "video",
+      "content": "https://player.bilibili.com/player.html?bvid=BV1BbCxzhEpU&p=1&autoplay=0&danmaku=0",
+      "layout": "full",
+      "ratio": "9 / 16",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 80,
+      "controls": true,
+      "autoplay": false,
+      "loop": false,
+      "alt": "蓝色滑梯竖屏短片"
+    },
+    {
+      "id": "ai-hooks-red-heading",
+      "type": "text",
+      "content": "Red Slide",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 36,
+      "fontWeight": 300,
+      "spacingAfter": 14
+    },
+    {
+      "id": "ai-hooks-red-text",
+      "type": "text",
+      "content": "从红色隧道滑入白色球池，把镜头从狭窄的红色空间一下推到明亮的开阔场地。",
+      "layout": "full",
+      "ratio": "auto",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 22
+    },
+    {
+      "id": "ai-hooks-red-film",
+      "type": "video",
+      "content": "https://player.bilibili.com/player.html?bvid=BV1EbCxzhE7G&p=1&autoplay=0&danmaku=0",
+      "layout": "full",
+      "ratio": "9 / 16",
+      "size": 100,
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 22,
+      "controls": true,
+      "autoplay": false,
+      "loop": false,
+      "alt": "红色滑梯竖屏短片"
+    }
+  ]
+}

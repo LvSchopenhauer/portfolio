@@ -28,6 +28,12 @@ test('untrusted iframe hosts, invalid BVs, protocols and page numbers are reject
   assert.throws(()=>normalize(input));assert.throws(()=>normalizeProject(project(input)),{status:422});
  }
 });
+test('local main film survives editor validation and server normalization',()=>{
+ const video='/assets/projects/ai-runner/film.mp4';
+ assert.equal(normalize(video),video);assert.equal(normalizeProject(project(video)).video,video);
+ for(const invalid of ['/assets/../private.mp4','//evil.example/film.mp4','/private/film.mp4'])assert.throws(()=>normalize(invalid));
+});
+
 test('existing Vimeo privacy hashes and explicit empty players remain supported',()=>{
  assert.equal(normalize('https://vimeo.com/1079682226/1d4e238bca'),'https://player.vimeo.com/video/1079682226?h=1d4e238bca');
  assert.equal(normalizeProject(project('https://player.vimeo.com/video/123?h=original')).video,'https://player.vimeo.com/video/123?h=original');
