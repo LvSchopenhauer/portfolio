@@ -715,6 +715,7 @@ function showProjectPage(slug) {
   renderTypography(projectSecondary, project.secondary, project.typography?.secondary);
   yslReference.hidden = slug !== 'ai-ysl';
   projectPage.classList.toggle('project-ai-study', slug.startsWith('ai-'));
+  projectPage.classList.toggle('project-opening-hooks', slug === 'ai-hooks');
   if (projectImage) {
     // Clear the previous project's bitmap while the next cover is loading.
     projectImage.hidden = true;
@@ -813,7 +814,7 @@ async function showAdminPage() {
   resetProjectPlayback();
   document.querySelector('.hero video')?.pause();
   document.title = '作品编辑器 · sphr';
-  const editor = await import('/js/editor.js?v=20261211-bilibili');
+  const editor = await import('/js/editor.js?v=20261212-opening-hooks');
   await editor.mountEditor(adminPage, { projects, initialSlug: new URLSearchParams(location.search).get('project') || getLastViewedProjectSlug() });
   updateHeader();
 }

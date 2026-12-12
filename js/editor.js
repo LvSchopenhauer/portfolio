@@ -1,7 +1,7 @@
 import { CN_WEIGHTS, EN_WEIGHTS, normalizeTypography, typographyDefaults } from './typography.js';
 import { normalizeBlockSpacing } from './block-spacing.js';
 
-const LABELS = { eqlz: ['EQLZ', 'Multidimensional'], supernova: ['Adidas', 'Supernova'], kolon: ['KOLON', 'Move Alpha'], auto: ['Auto China', 'ID.CODE'], helena: ['Helena Rubinstein', 'Countdown Gift Box'], '361': ['361', 'Breathing underwater'], 'ai-runner': ['AI · Running Study', 'AI Motion Experiment'], 'ai-ysl': ['AI · Leather & Light', 'YSL Recreation Study'], 'ai-grassland': ['AI · Grassland', 'Fashion Film'], 'ai-street-lights': ['AI · Street Lights', 'Stage Study'], 'ai-hooks': ['AI · Five-Second Films', 'Vertical Motion Studies'] };
+const LABELS = { eqlz: ['EQLZ', 'Multidimensional'], supernova: ['Adidas', 'Supernova'], kolon: ['KOLON', 'Move Alpha'], auto: ['Auto China', 'ID.CODE'], helena: ['Helena Rubinstein', 'Countdown Gift Box'], '361': ['361', 'Breathing underwater'], 'ai-runner': ['AI · Running Study', 'AI Motion Experiment'], 'ai-ysl': ['AI · Leather & Light', 'YSL Recreation Study'], 'ai-grassland': ['AI · Grassland', 'Fashion Film'], 'ai-street-lights': ['AI · Street Lights', 'Stage Study'], 'ai-hooks': ['AI · Opening Hooks', 'Vertical Motion Studies'] };
 const PROJECT_ORDER = ['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'ai-runner', 'ai-ysl', 'ai-grassland', 'ai-street-lights', 'ai-hooks'];
 const clone = value => JSON.parse(JSON.stringify(value));
 const stamp = date => new Date(date).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });

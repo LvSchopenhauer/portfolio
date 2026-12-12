@@ -1,121 +1,110 @@
 {
-  "client": "Five-Second Films",
+  "client": "Opening Hooks",
   "title": "Vertical Motion Studies",
-  "copy": "三支五秒左右的竖屏影像。每支片用一个动作带出画面的转折：牵绳下藏着一只会动的包，或者沿滑梯突然闯入另一个空间。",
+  "copy": "一组 5 秒左右的竖屏 AI 时尚视觉习作。围绕「日常感与意外转折」展开——结合人物、道具与场景设定，配合提示词及轻量预演，在熟悉的生活动作与元素中制造前后反差，测试极短篇幅内的视觉抓手与时尚碰撞。",
   "secondary": "",
   "image": "/assets/projects/ai-hooks/cover.webp",
-  "video": "",
   "blocks": [
     {
       "id": "ai-hooks-bag-heading",
       "type": "text",
       "content": "Walking the Bag",
-      "layout": "full",
-      "ratio": "auto",
       "size": 100,
       "fontSize": 36,
       "fontWeight": 300,
-      "spacingAfter": 14
+      "layout": "full",
+      "ratio": "auto",
+      "alt": "",
+      "caption": "",
+      "spacingAfter": 24
     },
     {
       "id": "ai-hooks-bag-text",
       "type": "text",
-      "content": "镜头顺着牵绳落到地面，发现一只手袋正像小狗一样凑近纸杯。",
-      "layout": "full",
-      "ratio": "auto",
+      "content": "从地铁里再寻常不过的「牵绳行走」切入，镜头顺绳下摇揭示反差——绳端不是宠物，而是一只像小狗般凑近纸杯的时尚手袋。通过人物、道具与场景的分开设定，在提示词控制下完成拟态微动作与情绪反转。",
       "size": 100,
       "fontSize": 18,
       "fontWeight": 300,
-      "spacingAfter": 22
+      "layout": "full",
+      "ratio": "auto",
+      "alt": "",
+      "caption": "",
+      "spacingAfter": 34
     },
     {
       "id": "ai-hooks-bag-film",
       "type": "video",
       "content": "https://player.bilibili.com/player.html?bvid=BV17bCxzhEHU&p=1&autoplay=0&danmaku=0",
-      "layout": "full",
-      "ratio": "9 / 16",
       "size": 100,
       "fontSize": 18,
       "fontWeight": 300,
+      "layout": "full",
+      "ratio": "9 / 16",
+      "alt": "遛包竖屏短片",
+      "caption": "",
       "spacingAfter": 80,
       "controls": true,
       "autoplay": false,
-      "loop": false,
-      "alt": "遛包竖屏短片"
+      "loop": false
     },
     {
-      "id": "ai-hooks-blue-heading",
+      "id": "ai-hooks-slide-heading",
       "type": "text",
-      "content": "Blue Slide",
-      "layout": "full",
-      "ratio": "auto",
+      "content": "Slide Studies",
       "size": 100,
       "fontSize": 36,
       "fontWeight": 300,
-      "spacingAfter": 14
-    },
-    {
-      "id": "ai-hooks-blue-text",
-      "type": "text",
-      "content": "从第一人称沿蓝色滑道进入冷灰展厅，转弯时带出白色展台和站在上面的人。",
       "layout": "full",
       "ratio": "auto",
+      "alt": "",
+      "caption": "",
+      "spacingAfter": 24
+    },
+    {
+      "id": "ai-hooks-slide-text",
+      "type": "text",
+      "content": "将生活中随处可见的「滑梯」引入时尚短片语境：借高饱和塑料滑道的质感与色彩去碰撞极简冷调空间，同时利用滑梯「自上而下持续下落」的天然动势，在短短几秒内串联起意想不到的场景切换与空间转折。",
       "size": 100,
       "fontSize": 18,
       "fontWeight": 300,
-      "spacingAfter": 22
+      "layout": "full",
+      "ratio": "auto",
+      "alt": "",
+      "caption": "",
+      "spacingAfter": 34
     },
     {
       "id": "ai-hooks-blue-film",
       "type": "video",
       "content": "https://player.bilibili.com/player.html?bvid=BV1BbCxzhEpU&p=1&autoplay=0&danmaku=0",
-      "layout": "full",
-      "ratio": "9 / 16",
       "size": 100,
       "fontSize": 18,
       "fontWeight": 300,
-      "spacingAfter": 80,
+      "layout": "half",
+      "ratio": "9 / 16",
+      "alt": "蓝色滑梯竖屏短片",
+      "caption": "Blue Slide",
+      "spacingAfter": 32,
       "controls": true,
       "autoplay": false,
-      "loop": false,
-      "alt": "蓝色滑梯竖屏短片"
-    },
-    {
-      "id": "ai-hooks-red-heading",
-      "type": "text",
-      "content": "Red Slide",
-      "layout": "full",
-      "ratio": "auto",
-      "size": 100,
-      "fontSize": 36,
-      "fontWeight": 300,
-      "spacingAfter": 14
-    },
-    {
-      "id": "ai-hooks-red-text",
-      "type": "text",
-      "content": "从红色隧道滑入白色球池，把镜头从狭窄的红色空间一下推到明亮的开阔场地。",
-      "layout": "full",
-      "ratio": "auto",
-      "size": 100,
-      "fontSize": 18,
-      "fontWeight": 300,
-      "spacingAfter": 22
+      "loop": false
     },
     {
       "id": "ai-hooks-red-film",
       "type": "video",
       "content": "https://player.bilibili.com/player.html?bvid=BV1EbCxzhE7G&p=1&autoplay=0&danmaku=0",
-      "layout": "full",
-      "ratio": "9 / 16",
       "size": 100,
       "fontSize": 18,
       "fontWeight": 300,
-      "spacingAfter": 22,
+      "layout": "half",
+      "ratio": "9 / 16",
+      "alt": "红色滑梯竖屏短片",
+      "caption": "Red Slide",
+      "spacingAfter": 32,
       "controls": true,
       "autoplay": false,
-      "loop": false,
-      "alt": "红色滑梯竖屏短片"
+      "loop": false
     }
-  ]
+  ],
+  "video": ""
 }
