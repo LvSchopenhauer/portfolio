@@ -663,7 +663,7 @@ function selectProjectPlayback(mode, play = false) {
   const project = activeProjectPlayback;
   if (!project) return;
   const backup = mode === 'backup' && Boolean(project.videoFallback);
-  const directVideo = mode === 'native' && /^(?:\/portfolio)?\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '');
+  const directVideo = mode === 'native' && /^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '');
   const native = backup || directVideo;
   projectVideo.hidden = native;
   projectNative.hidden = !native;
@@ -715,6 +715,7 @@ function showProjectPage(slug) {
   renderTypography(projectSecondary, project.secondary, project.typography?.secondary);
   yslReference.hidden = slug !== 'ai-ysl';
   projectPage.classList.toggle('project-ai-study', slug.startsWith('ai-'));
+  projectPage.classList.toggle('project-opening-hooks', slug === 'ai-hooks');
   if (projectImage) {
     // Clear the previous project's bitmap while the next cover is loading.
     projectImage.hidden = true;
@@ -736,7 +737,7 @@ function showProjectPage(slug) {
     projectNative.poster = project.image || '';
     projectNative.setAttribute('aria-label', `${project.client} - ${project.title} 主片`);
     projectVideo.title = `${project.client} - ${project.title} 主片`;
-    if (playbackChanged) selectProjectPlayback(/^(?:\/portfolio)?\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '') ? 'native' : project.video ? 'vimeo' : 'backup');
+    if (playbackChanged) selectProjectPlayback(/^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '') ? 'native' : project.video ? 'vimeo' : 'backup');
   }
   const returnLink = projectPage.querySelector('.project-return a');
   returnLink.href = slug.startsWith('ai-') ? '/portfolio/ai' : '/portfolio/';
@@ -813,7 +814,7 @@ async function showAdminPage() {
   resetProjectPlayback();
   document.querySelector('.hero video')?.pause();
   document.title = '作品编辑器 · sphr';
-  const editor = await import('/portfolio/js/editor.js?v=20261211-bilibili');
+  const editor = await import('/portfolio/js/editor.js?v=20261212-opening-hooks');
   await editor.mountEditor(adminPage, { projects, initialSlug: new URLSearchParams(location.search).get('project') || getLastViewedProjectSlug() });
   updateHeader();
 }

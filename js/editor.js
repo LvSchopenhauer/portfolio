@@ -1,7 +1,7 @@
 import { CN_WEIGHTS, EN_WEIGHTS, normalizeTypography, typographyDefaults } from './typography.js';
 import { normalizeBlockSpacing } from './block-spacing.js';
 
-const LABELS = { eqlz: ['EQLZ', 'Multidimensional'], supernova: ['Adidas', 'Supernova'], kolon: ['KOLON', 'Move Alpha'], auto: ['Auto China', 'ID.CODE'], helena: ['Helena Rubinstein', 'Countdown Gift Box'], '361': ['361', 'Breathing underwater'], 'ai-runner': ['AI · Running Study', 'AI Motion Experiment'], 'ai-ysl': ['AI · Leather & Light', 'YSL Recreation Study'], 'ai-grassland': ['AI · Grassland', 'Fashion Film'], 'ai-street-lights': ['AI · Street Lights', 'Stage Study'], 'ai-hooks': ['AI · Five-Second Films', 'Vertical Motion Studies'] };
+const LABELS = { eqlz: ['EQLZ', 'Multidimensional'], supernova: ['Adidas', 'Supernova'], kolon: ['KOLON', 'Move Alpha'], auto: ['Auto China', 'ID.CODE'], helena: ['Helena Rubinstein', 'Countdown Gift Box'], '361': ['361', 'Breathing underwater'], 'ai-runner': ['AI · Running Study', 'AI Motion Experiment'], 'ai-ysl': ['AI · Leather & Light', 'YSL Recreation Study'], 'ai-grassland': ['AI · Grassland', 'Fashion Film'], 'ai-street-lights': ['AI · Street Lights', 'Stage Study'], 'ai-hooks': ['AI · Opening Hooks', 'Vertical Motion Studies'] };
 const PROJECT_ORDER = ['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'ai-runner', 'ai-ysl', 'ai-grassland', 'ai-street-lights', 'ai-hooks'];
 const clone = value => JSON.parse(JSON.stringify(value));
 const stamp = date => new Date(date).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
@@ -97,7 +97,7 @@ function typographyControls(scope, value, defaults = typographyDefaults(), open 
 function normalizeVideo(value) {
   if (!value.trim()) return '';
   let text = value.trim();
-  if (/^(?:\/portfolio)?\/assets\/[^\\?#]+\.(mp4|webm)$/i.test(text) && !text.split('/portfolio/').some(part => part === '..' || part === '.')) return text;
+  if (/^\/assets\/[^\\?#]+\.(mp4|webm)$/i.test(text) && !text.split('/portfolio/').some(part => part === '..' || part === '.')) return text;
   const iframe = text.match(/^<iframe\b[^>]*\bsrc\s*=\s*(["'])(.*?)\1[^>]*>[\s\S]*<\/iframe>$/i);
   if (iframe) text = iframe[2].replaceAll('&amp;', '&');
   if (/^BV[A-Za-z0-9]{10}$/.test(text)) text = `https://player.bilibili.com/player.html?bvid=${text}`;
@@ -105,7 +105,7 @@ function normalizeVideo(value) {
   if (url.protocol !== 'https:') throw new Error('影片地址需要使用 HTTPS。');
   if (url.username || url.password) throw new Error('影片地址不能包含账号信息。');
   if (['player.bilibili.com', 'www.bilibili.com', 'bilibili.com'].includes(url.hostname)) {
-    const bvid = url.hostname === 'player.bilibili.com' && url.pathname === '/player.html'
+    const bvid = url.hostname === 'player.bilibili.com' && url.pathname === '/portfolio/player.html'
       ? url.searchParams.get('bvid') : url.pathname.match(/^\/video\/(BV[A-Za-z0-9]{10})\/?$/)?.[1];
     const page = url.searchParams.get('p') || url.searchParams.get('page') || '1';
     if (/^BV[A-Za-z0-9]{10}$/.test(bvid || '') && /^[1-9]\d*$/.test(page)) {
@@ -245,9 +245,9 @@ class PortfolioEditor {
       this.draftSafe = true; this.history = [JSON.stringify(this.data)]; this.historyIndex = 0;
       this.root.querySelectorAll('[data-project]').forEach(button => { button.classList.toggle('is-active', button.dataset.project === slug); button.setAttribute('aria-current', button.dataset.project === slug ? 'page' : 'false'); });
       this.root.querySelector('[data-project-heading]').textContent = LABELS[slug][1];
-      this.root.querySelector('[data-view-link]').href = `/${slug}`;
+      this.root.querySelector('[data-view-link]').href = `/portfolio/${slug}`;
       history.replaceState(null, '', `/portfolio/admin?project=${slug}`);
-      this.renderContent(); this.previewReady = false; this.frame.src = `/${slug}?editor-preview=1`;
+      this.renderContent(); this.previewReady = false; this.frame.src = `/portfolio/${slug}?editor-preview=1`;
       if (this.dirty) await this.queueDraft().catch(() => {});
       this.refreshDraftDots();
     } catch (error) { this.toast(error.message, true); this.banner(error.message); }
@@ -432,7 +432,7 @@ class PortfolioEditor {
       const data = input.project || input;
       if (!data || typeof data !== 'object' || !['client','title','copy','secondary','image'].every(key => typeof data[key] === 'string') || !data.client.trim() || !data.title.trim() || !Array.isArray(data.blocks) || data.blocks.length > 200) throw new Error('项目结构无效，当前内容未改变。');
       const ids = new Set();
-      const safeMedia = value => value === '' || (typeof value === 'string' && (/^(?:\/portfolio)?\/assets\//.test(value) && !value.includes('..') || /^https:\/\//.test(value) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(value)));
+      const safeMedia = value => value === '' || (typeof value === 'string' && (/^\/assets\//.test(value) && !value.includes('..') || /^https:\/\//.test(value) || /^data:image\/(png|jpeg|webp|gif);base64,/i.test(value)));
       if (!safeMedia(data.image) || data.blocks.some(block => !block || !['text','image','video'].includes(block.type) || typeof block.content !== 'string' || block.type !== 'text' && !safeMedia(block.content))) throw new Error('素材地址或区块格式无效，当前内容未改变。');
       for (const block of data.blocks) { if (!block.id) block.id = crypto.randomUUID(); if (ids.has(block.id)) throw new Error('文件包含重复区块 ID。'); ids.add(block.id); }
       if (Object.hasOwn(data, 'video')) data.video = normalizeVideo(data.video);

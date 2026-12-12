@@ -1020,7 +1020,7 @@ main,
 
 .cover-ai-ysl { --cover-image: url('/portfolio/assets/projects/ai-ysl/cover.webp'); }
 .cover-ai-runner { --cover-image: url('/portfolio/assets/projects/ai-runner/cover.webp'); }
-.cover-ai-grassland { --cover-image: url('/portfolio/assets/projects/ai-grassland/cover.webp'); }
+.cover-ai-grassland { --cover-image: url('/portfolio/assets/projects/ai-grassland/shot-02-last.webp'); }
 .cover-ai-street-lights { --cover-image: url('/portfolio/assets/projects/ai-street-lights/cover.webp'); }
 .cover-ai-hooks { --cover-image: url('/portfolio/assets/projects/ai-hooks/cover.webp'); }
 .ai-page { min-height: 100vh; }
@@ -1895,8 +1895,17 @@ main,
 }
 
 .project-ai-study .project-custom-block.image img { object-fit: contain; }
-.project-copy .project-reference { font-size: 13px; color: #aaa; }
+.project-reference {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding-inline: 4vw;
+  color: #aaa;
+  font: 13px/1.5 var(--pingfang);
+  text-align: center;
+}
 .project-reference a { text-decoration: underline; text-underline-offset: 4px; }
+.project-reference:not([hidden]) + .project-return { padding-top: clamp(36px, 5vw, 64px); }
 .project-workflow-image { display: block; cursor: zoom-in; }
 .project-workflow-image:focus-visible { outline: 1px solid #fff; outline-offset: 5px; }
 
@@ -2464,6 +2473,19 @@ main,
   }
 }
 
+.project-opening-hooks .project-story {
+  min-height: 0;
+  padding-bottom: clamp(88px, 10vw, 144px);
+}
+
+.project-opening-hooks .project-copy p:last-child,
+.project-opening-hooks .project-copy p:has(+ p:empty) {
+  margin-bottom: 0;
+}
+
+.project-opening-hooks .project-copy p:empty { display: none; }
+.project-opening-hooks .project-custom-blocks { max-width: 820px; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2528,7 +2550,7 @@ main,
           </video>
           <div class="scanlines"></div>
           <button class="hero-play" type="button" data-hero-play hidden aria-label="播放背景视频">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/portfolio/></svg>
           </button>
         </div>
       </section>
@@ -2621,15 +2643,15 @@ main,
     <main class="ai-page" data-ai-page hidden>
       <section class="work-grid" aria-label="AI 作品">
         <article class="project-card reveal" data-project="ai-ysl" data-reveal="repeat-from-top">
-          <a href="/portfolio/ai-ysl" aria-label="Leather &amp; Light，YSL AI 复刻练习">
+          <a href="/portfolio/ai-ysl">
             <span class="thumb cover-ai-ysl"></span>
-            <span class="caption"><strong>Leather &amp; Light</strong></span>
+            <span class="caption"><strong>YSL Handbag CG Film Study</strong></span>
           </a>
         </article>
-        <article class="project-card reveal" data-project="ai-runner" data-reveal="repeat-from-top">
-          <a href="/portfolio/ai-runner" aria-label="Running Study，AI 运动影像实验">
-            <span class="thumb cover-ai-runner"></span>
-            <span class="caption"><strong>Running Study</strong></span>
+        <article class="project-card reveal" data-project="ai-hooks" data-reveal="repeat-from-top">
+          <a href="/portfolio/ai-hooks">
+            <span class="thumb cover-ai-hooks"></span>
+            <span class="caption"><strong>Opening Hooks</strong></span>
           </a>
         </article>
         <article class="project-card reveal" data-project="ai-grassland" data-reveal="repeat-from-top">
@@ -2644,10 +2666,10 @@ main,
             <span class="caption"><strong>Street Lights</strong></span>
           </a>
         </article>
-        <article class="project-card reveal" data-project="ai-hooks" data-reveal="repeat-from-top">
-          <a href="/portfolio/ai-hooks">
-            <span class="thumb cover-ai-hooks"></span>
-            <span class="caption"><strong>Five-Second Films</strong></span>
+        <article class="project-card reveal" data-project="ai-runner" data-reveal="repeat-from-top">
+          <a href="/portfolio/ai-runner" aria-label="Running Study，AI 运动影像实验">
+            <span class="thumb cover-ai-runner"></span>
+            <span class="caption"><strong>Running Study</strong></span>
           </a>
         </article>
       </section>
@@ -2682,7 +2704,7 @@ main,
             </span>
           </span>
           <span class="verse-label">
-            <span class="verse-name">Verse <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span>
+            <span class="verse-name">Verse <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/portfolio/></svg></span>
             <span class="verse-address">verse.sphr.top</span>
           </span>
         </a>
@@ -2715,9 +2737,6 @@ main,
             system: composition, material, motion rhythm and interface behavior
             are tested before the final experience is assembled.
           </p>
-          <p class="project-reference" data-ysl-reference hidden>
-            原片参考 <a href="https://www.instagram.com/reel/DTveTHZCoY8/" target="_blank" rel="noopener noreferrer">@mang.prod.3d ↗</a>
-          </p>
         </div>
         <div class="project-player" data-project-player>
           <div class="project-video-switch" data-project-video-switch hidden role="group" aria-label="播放线路">
@@ -2742,6 +2761,10 @@ main,
       </section>
 
       <section class="project-custom-blocks" data-project-blocks hidden></section>
+
+      <p class="project-reference" data-ysl-reference hidden>
+        原片参考 <a href="https://www.instagram.com/reel/DTveTHZCoY8/" target="_blank" rel="noopener noreferrer">@mang.prod.3d ↗</a>
+      </p>
 
       <nav class="project-return" aria-label="Project navigation">
         <a href="/portfolio/">回到主页</a>
@@ -3544,7 +3567,7 @@ function selectProjectPlayback(mode, play = false) {
   const project = activeProjectPlayback;
   if (!project) return;
   const backup = mode === 'backup' && Boolean(project.videoFallback);
-  const directVideo = mode === 'native' && /^(?:\/portfolio)?\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '');
+  const directVideo = mode === 'native' && /^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '');
   const native = backup || directVideo;
   projectVideo.hidden = native;
   projectNative.hidden = !native;
@@ -3596,6 +3619,7 @@ function showProjectPage(slug) {
   renderTypography(projectSecondary, project.secondary, project.typography?.secondary);
   yslReference.hidden = slug !== 'ai-ysl';
   projectPage.classList.toggle('project-ai-study', slug.startsWith('ai-'));
+  projectPage.classList.toggle('project-opening-hooks', slug === 'ai-hooks');
   if (projectImage) {
     // Clear the previous project's bitmap while the next cover is loading.
     projectImage.hidden = true;
@@ -3617,7 +3641,7 @@ function showProjectPage(slug) {
     projectNative.poster = project.image || '';
     projectNative.setAttribute('aria-label', `${project.client} - ${project.title} 主片`);
     projectVideo.title = `${project.client} - ${project.title} 主片`;
-    if (playbackChanged) selectProjectPlayback(/^(?:\/portfolio)?\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '') ? 'native' : project.video ? 'vimeo' : 'backup');
+    if (playbackChanged) selectProjectPlayback(/^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '') ? 'native' : project.video ? 'vimeo' : 'backup');
   }
   const returnLink = projectPage.querySelector('.project-return a');
   returnLink.href = slug.startsWith('ai-') ? '/portfolio/ai' : '/portfolio/';
@@ -3694,7 +3718,7 @@ async function showAdminPage() {
   resetProjectPlayback();
   document.querySelector('.hero video')?.pause();
   document.title = '作品编辑器 · sphr';
-  const editor = await import('/portfolio/js/editor.js?v=20261211-bilibili');
+  const editor = await import('/portfolio/js/editor.js?v=20261212-opening-hooks');
   await editor.mountEditor(adminPage, { projects, initialSlug: new URLSearchParams(location.search).get('project') || getLastViewedProjectSlug() });
   updateHeader();
 }

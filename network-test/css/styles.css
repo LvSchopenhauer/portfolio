@@ -1010,7 +1010,7 @@ main,
 
 .cover-ai-ysl { --cover-image: url('../assets/projects/ai-ysl/cover.webp'); }
 .cover-ai-runner { --cover-image: url('../assets/projects/ai-runner/cover.webp'); }
-.cover-ai-grassland { --cover-image: url('../assets/projects/ai-grassland/cover.webp'); }
+.cover-ai-grassland { --cover-image: url('../assets/projects/ai-grassland/shot-02-last.webp'); }
 .cover-ai-street-lights { --cover-image: url('../assets/projects/ai-street-lights/cover.webp'); }
 .cover-ai-hooks { --cover-image: url('../assets/projects/ai-hooks/cover.webp'); }
 .ai-page { min-height: 100vh; }
@@ -1885,8 +1885,17 @@ main,
 }
 
 .project-ai-study .project-custom-block.image img { object-fit: contain; }
-.project-copy .project-reference { font-size: 13px; color: #aaa; }
+.project-reference {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding-inline: 4vw;
+  color: #aaa;
+  font: 13px/1.5 var(--pingfang);
+  text-align: center;
+}
 .project-reference a { text-decoration: underline; text-underline-offset: 4px; }
+.project-reference:not([hidden]) + .project-return { padding-top: clamp(36px, 5vw, 64px); }
 .project-workflow-image { display: block; cursor: zoom-in; }
 .project-workflow-image:focus-visible { outline: 1px solid #fff; outline-offset: 5px; }
 
@@ -2453,6 +2462,19 @@ main,
     margin-top: -20px;
   }
 }
+
+.project-opening-hooks .project-story {
+  min-height: 0;
+  padding-bottom: clamp(88px, 10vw, 144px);
+}
+
+.project-opening-hooks .project-copy p:last-child,
+.project-opening-hooks .project-copy p:has(+ p:empty) {
+  margin-bottom: 0;
+}
+
+.project-opening-hooks .project-copy p:empty { display: none; }
+.project-opening-hooks .project-custom-blocks { max-width: 820px; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
