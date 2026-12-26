@@ -2,7 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
 
-const SLUGS = new Set(['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'ai-runner', 'ai-ysl', 'ai-grassland', 'ai-street-lights', 'ai-hooks']);
+const SLUGS = new Set(['eqlz', 'supernova', 'kolon', 'auto', 'helena', '361', 'ai-runner', 'ai-ysl', 'ai-grassland', 'ai-street-lights', 'ai-hooks', 'ai-eclipse']);
 const RATIOS = new Set(['auto', '16 / 9', '4 / 3', '1 / 1', '3 / 4', '9 / 16']);
 
 class StoreError extends Error {

@@ -1013,6 +1013,7 @@ main,
 .cover-ai-grassland { --cover-image: url('../assets/projects/ai-grassland/shot-02-last.webp'); }
 .cover-ai-street-lights { --cover-image: url('../assets/projects/ai-street-lights/cover.webp'); }
 .cover-ai-hooks { --cover-image: url('../assets/projects/ai-hooks/cover.webp'); }
+.cover-ai-eclipse { --cover-image: url('../assets/projects/ai-eclipse/cover.webp'); }
 .ai-page { min-height: 100vh; }
 .ai-page[hidden] { display: none; }
 .ai-page .work-grid {

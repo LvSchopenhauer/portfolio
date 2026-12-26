@@ -94,6 +94,7 @@ const projects = {
   'ai-grassland': { visual: 'project-visual-ai' },
   'ai-street-lights': { visual: 'project-visual-ai' },
   'ai-hooks': { visual: 'project-visual-ai' },
+  'ai-eclipse': { visual: 'project-visual-ai' },
   361: {
     title: "Breathing underwater",
     client: "361",
@@ -107,7 +108,7 @@ const projects = {
 
 const projectSlugs = new Set(Object.keys(projects));
 const appRoutes = new Set(["", "origin", "info", "ai", "admin", ...projectSlugs]);
-const editableProjectSlugs = ["eqlz", "supernova", "kolon", "auto", "helena", "361", "ai-runner", "ai-ysl", "ai-grassland", "ai-street-lights", "ai-hooks"];
+const editableProjectSlugs = ["eqlz", "supernova", "kolon", "auto", "helena", "361", "ai-runner", "ai-ysl", "ai-grassland", "ai-street-lights", "ai-hooks", "ai-eclipse"];
 // Independent media host: the backup must not depend on Vimeo or Cloudflare.
 for (const slug of editableProjectSlugs.filter(slug => !slug.startsWith('ai-'))) projects[slug].videoFallback = `https://lvschopenhauer.github.io/portfolio/network-test/assets/films/${slug}.mp4`;
 const editableProjectData = {};
@@ -659,11 +660,15 @@ function resetProjectPlayback() {
   if (projectPlaybackError) projectPlaybackError.hidden = true;
 }
 
+function isLocalProjectFilm(source) {
+  return typeof source === 'string' && source.startsWith('/assets/') && /^[^?#]+\.(mp4|webm)$/i.test(source);
+}
+
 function selectProjectPlayback(mode, play = false) {
   const project = activeProjectPlayback;
   if (!project) return;
   const backup = mode === 'backup' && Boolean(project.videoFallback);
-  const directVideo = mode === 'native' && /^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '');
+  const directVideo = mode === 'native' && isLocalProjectFilm(project.video);
   const native = backup || directVideo;
   projectVideo.hidden = native;
   projectNative.hidden = !native;
@@ -737,7 +742,7 @@ function showProjectPage(slug) {
     projectNative.poster = project.image || '';
     projectNative.setAttribute('aria-label', `${project.client} - ${project.title} 主片`);
     projectVideo.title = `${project.client} - ${project.title} 主片`;
-    if (playbackChanged) selectProjectPlayback(/^\/assets\/[^?#]+\.(mp4|webm)$/i.test(project.video || '') ? 'native' : project.video ? 'vimeo' : 'backup');
+    if (playbackChanged) selectProjectPlayback(isLocalProjectFilm(project.video) ? 'native' : project.video ? 'vimeo' : 'backup');
   }
   const returnLink = projectPage.querySelector('.project-return a');
   returnLink.href = slug.startsWith('ai-') ? '/ai' : '/';
@@ -814,7 +819,7 @@ async function showAdminPage() {
   resetProjectPlayback();
   document.querySelector('.hero video')?.pause();
   document.title = '作品编辑器 · sphr';
-  const editor = await import('/js/editor.js?v=20261212-opening-hooks');
+  const editor = await import('/js/editor.js?v=20261226-eclipse');
   await editor.mountEditor(adminPage, { projects, initialSlug: new URLSearchParams(location.search).get('project') || getLastViewedProjectSlug() });
   updateHeader();
 }

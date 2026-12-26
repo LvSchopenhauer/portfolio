@@ -1,0 +1,71 @@
+{
+  "client": "Eclipse",
+  "title": "Code to Video",
+  "copy": "一支以 Coperni Swipe 手袋为对象的个人影像实验。镜头从沙丘上的太阳向后拉开，日食逐渐落入手袋的环形轮廓。环境光暗下去，皮革与金属边缘慢慢显露，同一个镜头完成了从风景到产品的转场。",
+  "secondary": "我用 AI 辅助编写 Python、VEX 和合成表达式，在 Houdini 和 Nuke 里把日食、风沙与灯光做成可以逐项调整的效果。每轮先用关键帧和短预演检查构图、亮度与节奏，再用 Karma XPU 渲染并合成整段。",
+  "image": "/assets/projects/ai-eclipse/cover.webp",
+  "video": "/assets/projects/ai-eclipse/eclipse.mp4",
+  "blocks": [
+    {
+      "id": "ai-eclipse-timing-title",
+      "type": "text",
+      "content": "Choreographing the Eclipse",
+      "fontSize": 36,
+      "fontWeight": 300,
+      "spacingAfter": 24
+    },
+    {
+      "id": "ai-eclipse-timing-copy",
+      "type": "text",
+      "content": "先定运镜与手袋轮廓，再把相机下的日食位置和半径带进 Nuke。遮挡、钻石环和日冕分开控制。全食后压低前景沙地，同时逐渐提亮包身，让画面的注意力从天空转到皮革和五金。",
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 40
+    },
+    {
+      "id": "ai-eclipse-partial",
+      "type": "image",
+      "content": "/assets/projects/ai-eclipse/partial-eclipse.webp",
+      "layout": "half",
+      "ratio": "16 / 9",
+      "alt": "偏食阶段，手袋提手框住仍然明亮的太阳",
+      "caption": "Partial Eclipse",
+      "spacingAfter": 88
+    },
+    {
+      "id": "ai-eclipse-total",
+      "type": "image",
+      "content": "/assets/projects/ai-eclipse/total-eclipse.webp",
+      "layout": "half",
+      "ratio": "16 / 9",
+      "alt": "全食阶段，暗红色日冕与手袋的轮廓重合",
+      "caption": "Total Eclipse",
+      "spacingAfter": 88
+    },
+    {
+      "id": "ai-eclipse-dust-title",
+      "type": "text",
+      "content": "Sand, Light & Iteration",
+      "fontSize": 36,
+      "fontWeight": 300,
+      "spacingAfter": 24
+    },
+    {
+      "id": "ai-eclipse-dust-copy",
+      "type": "text",
+      "content": "前景用实例化几何铺出沙粒，再把掠过包底的颗粒和薄尘分层处理。预演里，逆光下的薄尘一度盖过了包底的接触细节。我只在风沙掠过的几帧局部压暗，再拉长末段消散，避免沙尘退场时画面突然变暗。远景的热扰动保留得很轻，让沙丘有一点空气流动。",
+      "fontSize": 18,
+      "fontWeight": 300,
+      "spacingAfter": 40
+    },
+    {
+      "id": "ai-eclipse-dust-detail",
+      "type": "image",
+      "content": "/assets/projects/ai-eclipse/dust-detail.webp",
+      "layout": "full",
+      "ratio": "auto",
+      "alt": "预演对照，右侧局部压低了掠过包底的逆光薄尘",
+      "caption": "薄尘预演 · 左为调整前，右为局部压暗后"
+    }
+  ]
+}
