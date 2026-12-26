@@ -94,7 +94,7 @@ const projects = {
   'ai-grassland': { visual: 'project-visual-ai' },
   'ai-street-lights': { visual: 'project-visual-ai' },
   'ai-hooks': { visual: 'project-visual-ai' },
-  'ai-eclipse': { visual: 'project-visual-ai' },
+  'ai-eclipse': { visual: 'project-visual-eclipse' },
   361: {
     title: "Breathing underwater",
     client: "361",
@@ -324,7 +324,7 @@ function renderProjectBlocks(blocks = []) {
       image.decoding = "async";
       image.src = block.content;
       image.alt = block.alt || "";
-      if (block.id === 'ai-runner-workflow' || block.id === 'ai-ysl-workflow') {
+      if (['ai-runner-workflow', 'ai-ysl-workflow', 'ai-eclipse-nuke-controls', 'ai-eclipse-moodboard'].includes(block.id)) {
         const fullSize = document.createElement('a');
         fullSize.href = image.src;
         fullSize.target = '_blank';

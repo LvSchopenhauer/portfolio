@@ -1622,6 +1622,10 @@ main,
   pointer-events: none;
 }
 
+.project-visual-eclipse::after {
+  background: linear-gradient(180deg, transparent 68%, rgba(0,0,0,0.36));
+}
+
 .project-visual .scanlines {
   display: none;
 }
