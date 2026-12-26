@@ -996,23 +996,24 @@ main,
   will-change: transform;
 }
 
-.cover-1 { --cover-image: url("../assets/covers/cover_1.home.webp"); background-position: 50% 50%; }
-.cover-2 { --cover-image: url("../assets/covers/cover_2.home.webp"); background-position: 50% 50%; }
-.cover-3 { --cover-image: url("../assets/covers/cover_3.home.webp"); background-position: 52% 50%; }
-.cover-4 { --cover-image: url("../assets/covers/cover_4.home.webp"); background-position: 50% 48%; }
-.cover-5 { --cover-image: url("../assets/covers/cover_5.home.webp"); background-position: 48% 50%; }
+.cover-1 { --cover-image: url("/portfolio/network-test/assets/covers/cover_1.home.webp"); background-position: 50% 50%; }
+.cover-2 { --cover-image: url("/portfolio/network-test/assets/covers/cover_2.home.webp"); background-position: 50% 50%; }
+.cover-3 { --cover-image: url("/portfolio/network-test/assets/covers/cover_3.home.webp"); background-position: 52% 50%; }
+.cover-4 { --cover-image: url("/portfolio/network-test/assets/covers/cover_4.home.webp"); background-position: 50% 48%; }
+.cover-5 { --cover-image: url("/portfolio/network-test/assets/covers/cover_5.home.webp"); background-position: 48% 50%; }
 .cover-6 {
-  --cover-image: url("../assets/covers/cover_6.home.webp");
+  --cover-image: url("/portfolio/network-test/assets/covers/cover_6.home.webp");
   background-size: calc(100% * 1094 / 1074) auto;
   background-position: right center;
 }
 .thumb.is-cover-ready { background-image: var(--cover-image); }
 
-.cover-ai-ysl { --cover-image: url('../assets/projects/ai-ysl/cover.webp'); }
-.cover-ai-runner { --cover-image: url('../assets/projects/ai-runner/cover.webp'); }
-.cover-ai-grassland { --cover-image: url('../assets/projects/ai-grassland/shot-02-last.webp'); }
-.cover-ai-street-lights { --cover-image: url('../assets/projects/ai-street-lights/cover.webp'); }
-.cover-ai-hooks { --cover-image: url('../assets/projects/ai-hooks/cover.webp'); }
+.cover-ai-ysl { --cover-image: url('/portfolio/network-test/assets/projects/ai-ysl/cover.webp'); }
+.cover-ai-runner { --cover-image: url('/portfolio/network-test/assets/projects/ai-runner/cover.webp'); }
+.cover-ai-grassland { --cover-image: url('/portfolio/network-test/assets/projects/ai-grassland/shot-02-last.webp'); }
+.cover-ai-street-lights { --cover-image: url('/portfolio/network-test/assets/projects/ai-street-lights/cover.webp'); }
+.cover-ai-hooks { --cover-image: url('/portfolio/network-test/assets/projects/ai-hooks/cover.webp'); }
+.cover-ai-eclipse { --cover-image: url('/portfolio/network-test/assets/projects/ai-eclipse/cover.webp'); }
 .ai-page { min-height: 100vh; }
 .ai-page[hidden] { display: none; }
 .ai-page .work-grid {
